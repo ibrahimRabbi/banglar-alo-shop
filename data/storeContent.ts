@@ -10,12 +10,12 @@ export const HERO_SLIDES: HeroSlide[] = [
 ];
 
 export const DEPARTMENTS: Department[] = [
-    { key: 'clothing', label: 'Clothing', iconName: 'Shirt', count: 235, image: 'https://res.cloudinary.com/dymnrefpr/image/upload/v1794307207/eelguim2egb9vfishigo.jpg', tagline: 'T-shirts, hoodies, blazers and coats.' },
-    { key: 'grocery', label: 'Grocery', iconName: 'ShoppingBasket', count: 320, image: 'https://res.cloudinary.com/dymnrefpr/image/upload/v1794307847/jkysmpzc8kyedxg1gi79.avif', tagline: 'Rice, oil, spices and daily essentials.' },
-    { key: 'electronics', label: 'Electronics', iconName: 'Tv', count: 142, image: 'https://res.cloudinary.com/dymnrefpr/image/upload/v1794307972/cbn65yhxtlofv6bm7qld.jpg', tagline: 'Audio, chargers and smart devices.' },
-    { key: 'household', label: 'Household', iconName: 'Home', count: 98, image: 'https://res.cloudinary.com/dymnrefpr/image/upload/v1794308345/v3ofwmpawdkufbzpfkuk.jpg', tagline: 'Kitchen appliances and home living.' },
-    { key: 'sports', label: 'Sports & Fitness', iconName: 'Dumbbell', count: 76, image: 'https://res.cloudinary.com/dymnrefpr/image/upload/v1794308047/cz9mfeaks95mmvvuwsop.jpg', tagline: 'Home gym gear and activewear.' },
-    { key: 'mens-care', label: "Men's Care", iconName: 'Scissors', count: 58, image: 'https://res.cloudinary.com/dymnrefpr/image/upload/v1794308502/bmb3xaheql84z8sygkhc.jpg', tagline: 'Grooming kits, shaving and skincare.' },
-    { key: 'womens-care', label: "Women's Care", iconName: 'HeartHandshake', count: 64, image: 'https://res.cloudinary.com/dymnrefpr/image/upload/v1794307591/eph9cvjd38ggtntdm1ad.jpg', tagline: 'Serums, moisturisers and wellness.' },
-    { key: 'hair-care', label: 'Hair Care', iconName: 'Sparkles', count: 52, image: 'https://res.cloudinary.com/dymnrefpr/image/upload/v1794308045/ie3evf3je1insy1qpbpy.jpg', tagline: 'Dryers, oils and scalp treatments.' },
+    { key: 'clothing', demography:'mens' , label: 'Mens Clothing', iconName: 'Shirt', count: 235, image: 'https://res.cloudinary.com/dymnrefpr/image/upload/v1794307207/eelguim2egb9vfishigo.jpg', tagline: 'T-shirts, hoodies, blazers and coats.' },
+    { key: 'grocery', demography:'general', label: 'Grocery', iconName: 'ShoppingBasket', count: 320, image: 'https://res.cloudinary.com/dymnrefpr/image/upload/v1794307847/jkysmpzc8kyedxg1gi79.avif', tagline: 'Rice, oil, spices and daily essentials.' },
+    { key: 'electronics', demography:'general', label: 'Electronics',  iconName: 'Tv', count: 142, image: 'https://res.cloudinary.com/dymnrefpr/image/upload/v1794307972/cbn65yhxtlofv6bm7qld.jpg', tagline: 'Audio, chargers and smart devices.' },
+    { key: 'household', demography:'general', label: 'Household', iconName: 'Home', count: 98, image: 'https://res.cloudinary.com/dymnrefpr/image/upload/v1794308345/v3ofwmpawdkufbzpfkuk.jpg', tagline: 'Kitchen appliances and home living.' },
+    { key: 'sports', demography: 'general', label: 'Sports & Fitness', iconName: 'Dumbbell', count: 76, image: 'https://res.cloudinary.com/dymnrefpr/image/upload/v1794308047/cz9mfeaks95mmvvuwsop.jpg', tagline: 'Home gym gear and activewear.' },
+    { key: 'mens-care', demography: 'mens', label: "Men's Care", iconName: 'Scissors', count: 58, image: 'https://res.cloudinary.com/dymnrefpr/image/upload/v1794308502/bmb3xaheql84z8sygkhc.jpg', tagline: 'Grooming kits, shaving and skincare.' },
+    { key: 'womens-care', demography: 'womens', label: "Women's Care", iconName: 'HeartHandshake', count: 64, image: 'https://res.cloudinary.com/dymnrefpr/image/upload/v1794307591/eph9cvjd38ggtntdm1ad.jpg', tagline: 'Serums, moisturisers and wellness.' },
+    { key: 'hair-care', demography: 'womens', label: 'Hair Care', iconName: 'Sparkles', count: 52, image: 'https://res.cloudinary.com/dymnrefpr/image/upload/v1794308045/ie3evf3je1insy1qpbpy.jpg', tagline: 'Dryers, oils and scalp treatments.' },
 ];

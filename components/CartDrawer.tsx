@@ -1,5 +1,6 @@
 'use client';
 import React from 'react';
+import { useRouter } from 'next/navigation';
 import { X, Trash2, ArrowRight } from 'lucide-react';
 import { BsHandbag } from 'react-icons/bs';
 import { PRODUCTS } from '@/data/products';
@@ -12,17 +13,17 @@ const FREE_DELIVERY_THRESHOLD = 3000;
 // Root layout-e ekbar boshao: <CartDrawer />. openPanel('cart') / setCartOpen(true) hole khule.
 export const CartDrawer: React.FC = () => {
   const [isCartOpen, setIsCartOpen] = useUiPanel('cart');
-  const [, setIsCheckoutOpen] = useUiPanel('checkout');
+  const router = useRouter();
   const { items: cart, count, subtotal: cartTotal, deliveryCharge } = useCart();
   const viewProduct = useViewProduct();
-  console.log('CartDrawer render, open =', isCartOpen);
+
   if (!isCartOpen) return null;
 
   const progressPercent = Math.min(100, (cartTotal / FREE_DELIVERY_THRESHOLD) * 100);
   const remainingForFree = Math.max(0, FREE_DELIVERY_THRESHOLD - cartTotal);
 
   const goToItem = (item: CartItem) => {
-    const slug = item?.slug ?? PRODUCTS.find((p) => p._id === item.productId)?.slug;
+    const slug = item.slug ?? PRODUCTS.find((p) => p._id === item.productId)?.slug;
     if (slug) viewProduct({ slug });
     setIsCartOpen(false);
   };
@@ -75,7 +76,7 @@ export const CartDrawer: React.FC = () => {
                 </button>
               </div>
             ) : (
-              cart.map((item:any, index:number) => (
+              cart.map((item, index) => (
                 <div key={`${item.productId}-${item.color}-${item.size}`} className="py-4 flex gap-4">
                   <div onClick={() => goToItem(item)} className="w-20 h-24 bg-zinc-100 flex-shrink-0 cursor-pointer overflow-hidden">
                     <img src={item.image} alt={item.title} className="w-full h-full object-cover hover:scale-105 transition-transform" referrerPolicy="no-referrer" />
@@ -133,8 +134,9 @@ export const CartDrawer: React.FC = () => {
 
               <button
                 onClick={() => {
+                  console.log('Proceed to checkout');
+                  router.push('/checkout');
                   setIsCartOpen(false);
-                  setIsCheckoutOpen(true);
                 }}
                 className="w-full bg-zinc-900 hover:bg-zinc-800 active:scale-[0.99] text-white py-4 uppercase text-xs font-light tracking-[0.25em] transition-all flex items-center justify-center gap-2 cursor-pointer"
               >

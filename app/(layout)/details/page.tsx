@@ -3,7 +3,7 @@
 import React, { useState, useEffect, useMemo, Suspense } from 'react';
 import { Heart, ChevronLeft, Star, ShieldCheck, Truck, RefreshCw } from 'lucide-react';
 import { motion, Variants } from 'motion/react';
-import { useSearchParams } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import ProductImageSlider from '@/components/Productimageslider';
 import AlsoLikeProducts from '@/components/AlsoLikeProducts';
 import Collapse from '@/components/Collapse';
@@ -52,10 +52,10 @@ const ProductDetailContent: React.FC = () => {
 
     // ---- shared state (store chhara): localStorage + panel events ----
     const goHome = useGoHome();
+    const router = useRouter();
     const wishlist = useWishlist();
     const { isLoggedIn } = useAuth();
     const [, setCartOpen] = useUiPanel('cart');
-    const [, setCheckoutOpen] = useUiPanel('checkout');
 
     const [product, setProduct] = useState<Product | null>(null);
     const [pageLoading, setPageLoading] = useState(true);
@@ -191,8 +191,9 @@ const ProductDetailContent: React.FC = () => {
             setEmailCapOpen(true);
             return;
         }
-        addToCart(cartItem(), quantity);
-        setCheckoutOpen(true);
+        addToCart(cartItem(), quantity); // addToCart drawer khole dey
+        setCartOpen(false); // Buy Now-te drawer lagbe na
+        router.push('/checkout');
     };
 
     const categoryLabel = product.category.replace('-', ' ');

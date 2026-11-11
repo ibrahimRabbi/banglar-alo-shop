@@ -143,11 +143,10 @@ const NavbarInner: React.FC = () => {
             </Link>
 
             {/* Cart */}
-            <button onClick={onOpenCart} className="relative flex items-center gap-1.5 text-zinc-700 hover:text-zinc-950 p-1 cursor-pointer" aria-label="Shopping Bag">
+            <button onClick={onOpenCart} className="relative text-zinc-700 hover:text-zinc-950 p-1 cursor-pointer" aria-label="Shopping Bag">
               <BsHandbag className="w-5 h-5" />
-              <span className="hidden xl:inline text-xs font-light text-zinc-800">Cart</span>
               {cartCount > 0 && (
-                <span className="absolute -top-1 -right-1 xl:static xl:ml-0.5 w-4 h-4 bg-zinc-900 text-white text-[9px] font-light flex items-center justify-center rounded-full tabular-nums">
+                <span className="absolute -top-1 -right-1 min-w-4 h-4 px-1 bg-zinc-900 text-white text-[9px] font-light flex items-center justify-center rounded-full tabular-nums">
                   {cartCount > 99 ? '99+' : cartCount}
                 </span>
               )}
@@ -218,7 +217,8 @@ const NavbarInner: React.FC = () => {
       {/* Mobile drawer */}
       <div
         className={`fixed top-0 left-0 h-full w-[84vw] max-w-sm bg-white z-[120] shadow-2xl lg:hidden overflow-y-auto transition-transform duration-300 ease-out ${mobileOpen ? 'translate-x-0' : '-translate-x-full'
-          }`}>
+          }`}
+      >
         <div className="flex flex-col h-full">
           <div className="flex items-center justify-between px-6 py-5 border-b border-zinc-200 bg-zinc-50">
             <div>
@@ -297,7 +297,7 @@ const NavbarInner: React.FC = () => {
 const Navbar: React.FC = () => (
   <Suspense fallback={null}>
     <NavbarInner />
-  </Suspense>
+  </Suspense>  
 );
 
 export default Navbar;

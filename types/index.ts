@@ -13,7 +13,7 @@ export type Category =
 
 export type DepartmentType = Category | 'all';
 
-export type Demography = 'mens' | 'womens' | 'kids' | 'unisex';
+export type Demography = 'mens' | 'womens' | 'kids' | 'unisex' | 'general';
 
 export type ListingTag =
     | 'new-arrival'
@@ -95,6 +95,7 @@ export interface Department {
     key: Category;
     label: string;
     iconName: string;
+    demography: Demography;
     count: number;
     image: string;
     tagline: string;
@@ -106,6 +107,15 @@ export interface HeroSlide {
     subtitle: string;
     tagline: string;
     cta: string;
-    linkDepartment: DepartmentType;
+    linkDepartment?: DepartmentType;
     image: string;
+}
+
+export interface Address {
+    _id: string;
+    fullName: string;
+    phoneNumber: string; // 11 digit
+    district: string;
+    address: string;
+    additionalInstruction?: string;
 }
