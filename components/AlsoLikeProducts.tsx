@@ -16,12 +16,13 @@ export const AlsoLikeProducts: React.FC<AlsoLikeProductsProps> = ({ currentProdu
   const sliderRef = useRef<HTMLDivElement>(null);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(true);
-
+ 
   const others = PRODUCTS.filter((p) => p._id !== currentProductId);
   const recommended = [
     ...others.filter((p) => p.category === category),
-    ...others.filter((p) => p.category !== category),
   ].slice(0, limit);
+
+
 
   const checkScroll = () => {
     const el = sliderRef.current;

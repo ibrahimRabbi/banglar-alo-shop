@@ -1,5 +1,8 @@
+import CartDrawer from "@/components/CartDrawer";
+import EmailCaptureModal from "@/components/EmailCaptureModal";
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
+import { ToastHost } from "@/components/Toasthost";
 import { ReactNode } from "react";
 
 const layout = ({children}:{children:ReactNode}) => {
@@ -7,7 +10,10 @@ const layout = ({children}:{children:ReactNode}) => {
         <div>
             <Navbar/>
             {children}
-            <Footer/>
+            <CartDrawer />
+            <Footer />
+            <EmailCaptureModal />
+            <ToastHost />
         </div>
     );
 };

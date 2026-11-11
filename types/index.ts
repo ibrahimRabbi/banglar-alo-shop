@@ -52,6 +52,7 @@ export interface Product {
     subCategory: string;
     demography?: Demography;
     type?: string; // e.g. "embroidery", "organic", "wireless"
+    optionLabel?: string; // e.g. "Select Size" (na dile category theke auto hoy)
 
     materials: string[];
     details: string[];
@@ -72,6 +73,7 @@ export interface Product {
 
 export interface CartItem {
     productId: string;
+    slug?: string; // cart theke product page-e jawar jonno
     title: string;
     image: string;
     price: number;

@@ -1,14 +1,12 @@
 'use client';
-import { useCallback, useEffect, useState, useSyncExternalStore } from 'react';
+import { useCallback, useSyncExternalStore } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { Category, DepartmentType, Product } from '@/types';
 import { DEPARTMENTS } from '@/data/storeContent';
-import { summarizeCart, cartStore } from './Cartservice';
-import { wishlistStore } from './WishList';
-import { authStore } from './auth';
-import { setPanel, subscribePanel, UiPanel } from './Uipanal';
-
-// Prottek hook nijer data-r source theke porhe. Kono shared Context/Provider nai.
+import { cartStore, summarizeCart } from '@/utils/Cartservice';
+import { wishlistStore } from '@/utils/WishList';
+import { authStore } from '@/utils/auth';
+import { getPanel, setPanel, subscribePanels, UiPanel } from '@/utils/Uipanal';
 
 export const useCart = () => {
     const items = useSyncExternalStore(cartStore.subscribe, cartStore.get, cartStore.getServerSnapshot);
@@ -23,10 +21,9 @@ export const useAuth = () => {
     return { email, isLoggedIn: !!email };
 };
 
-// Selected department URL-e thake: /?department=grocery  (shared state lage na, link share kora jay)
-const VALID = new Set<string>(DEPARTMENTS.map((d:any) => d.key));
+const VALID = new Set<string>(DEPARTMENTS.map((d) => d.key));
 
-/** NOTE: useSearchParams use kore, tai ei hook-wala component Suspense-er bhitore rakho. */
+/** useSearchParams use kore, tai ei hook-wala component Suspense-er bhitore rakho. */
 export const useDepartment = (): DepartmentType => {
     const v = useSearchParams()?.get('department');
     return v && VALID.has(v) ? (v as Category) : 'all';
@@ -50,13 +47,12 @@ export const useGoHome = () => {
 
 export const useViewProduct = () => {
     const router = useRouter();
-    return useCallback((p: Pick<Product, 'slug'>) => router.push(`/details?slug=${p.slug}`), [router]);
+    return useCallback((p: Pick<Product, 'slug'>) => router.push(`/details?slug=${encodeURIComponent(p.slug)}`), [router]);
 };
 
 /** Drawer/modal-er open state: const [open, setOpen] = useUiPanel('cart') */
 export const useUiPanel = (name: UiPanel) => {
-    const [open, setOpenState] = useState(false);
-    useEffect(() => subscribePanel(name, setOpenState), [name]);
+    const open = useSyncExternalStore(subscribePanels, () => getPanel(name), () => false);
     const setOpen = useCallback((v: boolean) => setPanel(name, v), [name]);
     return [open, setOpen] as const;
 };

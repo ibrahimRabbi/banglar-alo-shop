@@ -1,10 +1,12 @@
 'use client';
 import React, { Suspense, useState } from 'react';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { Search, Heart, User, ChevronDown, ChevronRight, X, Sparkles } from 'lucide-react';
 import { BsHandbag } from 'react-icons/bs';
 import { HiOutlineBars3BottomLeft } from 'react-icons/hi2';
 import { DepartmentType } from '@/types';
-import { DEPARTMENTS } from '@/data/storeContent';  
+import { DEPARTMENTS } from '@/data/storeContent';
 import { useAuth, useCart, useDepartment, useGoHome, useSetDepartment, useWishlist } from '@/utils/Useshop';
 import { logoutUser } from '@/utils/auth';
 import { openPanel } from '@/utils/Uipanal';
@@ -21,7 +23,8 @@ const NavbarInner: React.FC = () => {
   const onGoHome = useGoHome();
   const onSelectDepartment = useSetDepartment();
   const onOpenCart = () => openPanel('cart');
-  const onOpenWishlist = () => openPanel('wishlist');
+  const pathname = usePathname();
+  const onSavedPage = pathname === '/saved';
   const onOpenSearch = () => openPanel('search');
   const onOpenSignIn = () => openPanel('signin');
   const onLogout = logoutUser;
@@ -130,14 +133,14 @@ const NavbarInner: React.FC = () => {
             </div>
 
             {/* Wishlist */}
-            <button onClick={onOpenWishlist} className="relative text-zinc-700 hover:text-zinc-950 p-1 cursor-pointer" aria-label="Wishlist">
-              <Heart className="w-5 h-5 stroke-[1.5]" />
+            <Link href="/saved" className="relative text-zinc-700 hover:text-zinc-950 p-1 cursor-pointer" aria-label="Saved items">
+              <Heart className={`w-5 h-5 stroke-[1.5] transition-colors ${onSavedPage ? 'fill-zinc-900 text-zinc-900' : ''}`} />
               {wishlistCount > 0 && (
                 <span className="absolute -top-1 -right-1 w-4 h-4 bg-zinc-900 text-white text-[9px] font-light flex items-center justify-center rounded-full tabular-nums">
                   {wishlistCount}
                 </span>
               )}
-            </button>
+            </Link>
 
             {/* Cart */}
             <button onClick={onOpenCart} className="relative flex items-center gap-1.5 text-zinc-700 hover:text-zinc-950 p-1 cursor-pointer" aria-label="Shopping Bag">
@@ -215,8 +218,7 @@ const NavbarInner: React.FC = () => {
       {/* Mobile drawer */}
       <div
         className={`fixed top-0 left-0 h-full w-[84vw] max-w-sm bg-white z-[120] shadow-2xl lg:hidden overflow-y-auto transition-transform duration-300 ease-out ${mobileOpen ? 'translate-x-0' : '-translate-x-full'
-          }`}
-      >
+          }`}>
         <div className="flex flex-col h-full">
           <div className="flex items-center justify-between px-6 py-5 border-b border-zinc-200 bg-zinc-50">
             <div>
@@ -277,16 +279,14 @@ const NavbarInner: React.FC = () => {
               <span>{isLoggedIn ? 'Sign Out' : 'Account'}</span>
             </button>
 
-            <button
-              onClick={() => {
-                setMobileOpen(false);
-                onOpenWishlist();
-              }}
+            <Link
+              href="/saved"
+              onClick={() => setMobileOpen(false)}
               className="flex items-center gap-2 text-xs uppercase tracking-wider font-light text-zinc-600 hover:text-zinc-900"
             >
               <Heart className="w-4 h-4" />
-              <span>Wishlist ({wishlistCount})</span>
-            </button>
+              <span>Saved ({wishlistCount})</span>
+            </Link>
           </div>
         </div>
       </div>
@@ -294,7 +294,7 @@ const NavbarInner: React.FC = () => {
   );
 };
 
- const Navbar: React.FC = () => (
+const Navbar: React.FC = () => (
   <Suspense fallback={null}>
     <NavbarInner />
   </Suspense>

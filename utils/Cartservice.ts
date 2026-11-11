@@ -1,6 +1,8 @@
 import { CartItem } from '@/types';
-import { createLocalStore } from './Localstore';
+import { createLocalStore } from './Localstore';  
 import { showToast } from './Toast';
+import { openPanel } from './Uipanal';
+
 const EMPTY: CartItem[] = [];
 export const cartStore = createLocalStore<CartItem[]>('guestCart', EMPTY);
 
@@ -9,7 +11,8 @@ export const addToCart = (item: Omit<CartItem, 'quantity'>, qty = 1) => {
     const idx = cart.findIndex((c) => c.productId === item.productId && c.color === item.color && c.size === item.size);
     if (idx !== -1) cart[idx] = { ...cart[idx], quantity: cart[idx].quantity + qty };
     else cart.push({ ...item, quantity: qty });
-    cartStore.set(cart);
+    cartStore.set(cart); // localStorage ('guestCart') e save
+    openPanel('cart'); // save hoyar por cart drawer automatic khule
 };
 
 export const updateCartQuantity = (index: number, delta: number) => {
@@ -18,11 +21,11 @@ export const updateCartQuantity = (index: number, delta: number) => {
     if (!target) return;
     const next = target.quantity + delta;
     if (next <= 0) return cartStore.set(cart.filter((_, i) => i !== index));
-    cartStore.set(cart.map((c:any, i:any) => (i === index ? { ...c, quantity: next } : c)));
+    cartStore.set(cart.map((c, i) => (i === index ? { ...c, quantity: next } : c)));
 };
 
 export const removeFromCart = (index: number) => {
-    cartStore.set(cartStore.get().filter((_:any, i:any) => i !== index));
+    cartStore.set(cartStore.get().filter((_, i) => i !== index));
     showToast('Removed from bag.', 'info');
 };
 
