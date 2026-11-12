@@ -1,5 +1,5 @@
 import { Product } from '@/types';
- 
+
 
 const NOW = '2026-06-16T02:29:22.109Z';
 
@@ -22,7 +22,9 @@ export const PRODUCTS: Product[] = [
     careGuide: 'Machine wash cold with similar colors. Do not bleach. Tumble dry low. Iron on low heat if needed.',
     deliveryInfo: 'Ships within 2-3 business days. Free returns within 10 days.',
     category: 'clothing',
-    subCategory: 't-shirt',
+    catalogCategory: 'clothing',
+    subCategory: 't-shirts & polos',
+    catalogType: 'graphic tees',
     demography: 'mens',
     type: 'embroidery',
     variants: [
@@ -81,7 +83,9 @@ export const PRODUCTS: Product[] = [
     careGuide: 'Specialist dry clean only. Store on a structured wooden hanger.',
     deliveryInfo: 'Free standard delivery nationwide on orders above ৳ 3,000.',
     category: 'clothing',
-    subCategory: 'coat',
+    catalogCategory: 'clothing',
+    subCategory: 'jackets & coats',
+    catalogType: 'winter coats',
     demography: 'womens',
     type: 'wool',
     variants: [
@@ -135,7 +139,9 @@ export const PRODUCTS: Product[] = [
     careGuide: 'Machine wash cold inside out. Dry flat in shade.',
     deliveryInfo: 'Express delivery available across all divisions.',
     category: 'clothing',
-    subCategory: 'hoodie',
+    catalogCategory: 'clothing',
+    subCategory: 'sweaters & hoodies',
+    catalogType: 'zip hoodies',
     demography: 'mens',
     type: 'heavyweight',
     variants: [
@@ -167,7 +173,7 @@ export const PRODUCTS: Product[] = [
   },
 
   // ───────── GROCERY ─────────
-   
+
   {
     _id: 'gro-002',
     slug: 'cold-pressed-olive-oil',
@@ -181,7 +187,10 @@ export const PRODUCTS: Product[] = [
     careGuide: 'Keep away from direct sunlight. Close the cap tightly after use.',
     deliveryInfo: 'Same-day delivery in Dhaka. Cash on Delivery available.',
     category: 'grocery',
-    subCategory: 'cooking-oil',
+    catalogCategory: 'grocery',
+    subCategory: 'cooking oil & ghee',
+    catalogType: 'olive oil',
+    demography: 'general',
     type: 'organic',
     variants: [
       {
@@ -222,7 +231,10 @@ export const PRODUCTS: Product[] = [
     careGuide: 'Wipe cushions with a dry microfiber cloth. 2-year official warranty.',
     deliveryInfo: 'Free 24-hour express courier delivery with tamper-evident seal.',
     category: 'electronics',
-    subCategory: 'headphones',
+    catalogCategory: 'electronics',
+    subCategory: 'headphones & earphones',
+    catalogType: 'over-ear headphones',
+    demography: 'general',
     type: 'wireless',
     variants: [
       {
@@ -233,10 +245,10 @@ export const PRODUCTS: Product[] = [
           { size: 'Pro DAC Bundle', stock: 9 },
         ],
         images: [
-          'https://res.cloudinary.com/dymnrefpr/image/upload/v1794215265455.jpg',
-          'https://res.cloudinary.com/dymnrefpr/image/upload/v1794215265456.jpg',
-          'https://res.cloudinary.com/dymnrefpr/image/upload/v1794215265457.jpg',
-          'https://res.cloudinary.com/dymnrefpr/image/upload/v1794215265458.jpg',
+          'https://res.cloudinary.com/dymnrefpr/image/upload/v1794307531/jy1ebiw5ajnhusjcpzc9.jpg',
+          'https://res.cloudinary.com/dymnrefpr/image/upload/v1794307531/jy1ebiw5ajnhusjcpzc9.jpg',
+          'https://res.cloudinary.com/dymnrefpr/image/upload/v1794307531/jy1ebiw5ajnhusjcpzc9.jpg',
+          'https://res.cloudinary.com/dymnrefpr/image/upload/v1794307531/jy1ebiw5ajnhusjcpzc9.jpg',
         ],
       },
       {
@@ -247,14 +259,14 @@ export const PRODUCTS: Product[] = [
           { size: 'Pro DAC Bundle', stock: 0 },
         ],
         images: [
-          'https://res.cloudinary.com/dymnrefpr/image/upload/v1794215265455.jpg',
-          'https://res.cloudinary.com/dymnrefpr/image/upload/v1794215265456.jpg',
-          'https://res.cloudinary.com/dymnrefpr/image/upload/v1794215265457.jpg',
-          'https://res.cloudinary.com/dymnrefpr/image/upload/v1794215265458.jpg',
+          'https://res.cloudinary.com/dymnrefpr/image/upload/v1794307531/jy1ebiw5ajnhusjcpzc9.jpg',
+          'https://res.cloudinary.com/dymnrefpr/image/upload/v1794307531/jy1ebiw5ajnhusjcpzc9.jpg',
+          'https://res.cloudinary.com/dymnrefpr/image/upload/v1794307531/jy1ebiw5ajnhusjcpzc9.jpg',
+          'https://res.cloudinary.com/dymnrefpr/image/upload/v1794307531/jy1ebiw5ajnhusjcpzc9.jpg',
         ],
       },
     ],
-    coverImage: 'https://res.cloudinary.com/dymnrefpr/image/upload/v1794215265455.jpg',
+    coverImage: 'https://res.cloudinary.com/dymnrefpr/image/upload/v1794307531/jy1ebiw5ajnhusjcpzc9.jpg',
     listing: ['features', 'mega-offer', 'flash-deal'],
     rating: 4.9,
     reviewsCount: 1840,
@@ -276,7 +288,10 @@ export const PRODUCTS: Product[] = [
     careGuide: 'Avoid heat and moisture. Recharge every 3 months if unused.',
     deliveryInfo: '1-year warranty. Delivered in 1-3 business days.',
     category: 'electronics',
-    subCategory: 'power-bank',
+    catalogCategory: 'electronics',
+    subCategory: 'power & charging',
+    catalogType: 'power banks',
+    demography: 'general',
     type: 'charging',
     variants: [
       {
@@ -284,14 +299,14 @@ export const PRODUCTS: Product[] = [
         colorHex: '#3f3f46',
         sizes: [{ size: '20000mAh', stock: 35 }],
         images: [
-          ph('20000mah-fast-charge-power-bank', 1),
-          ph('20000mah-fast-charge-power-bank', 2),
-          ph('20000mah-fast-charge-power-bank', 3),
-          ph('20000mah-fast-charge-power-bank', 4),
+          'https://res.cloudinary.com/dymnrefpr/image/upload/v1794481802/mtfymm0cdpluds3tfoed.jpg',
+          'https://res.cloudinary.com/dymnrefpr/image/upload/v1794481802/mtfymm0cdpluds3tfoed.jpg',
+          'https://res.cloudinary.com/dymnrefpr/image/upload/v1794481802/mtfymm0cdpluds3tfoed.jpg',
+          'https://res.cloudinary.com/dymnrefpr/image/upload/v1794481802/mtfymm0cdpluds3tfoed.jpg',
         ],
       },
     ],
-    coverImage: ph('20000mah-fast-charge-power-bank', 1),
+    coverImage: 'https://res.cloudinary.com/dymnrefpr/image/upload/v1794481802/mtfymm0cdpluds3tfoed.jpg',
     listing: ['new-arrival', 'mega-offer'],
     rating: 4.6,
     reviewsCount: 380,
@@ -314,7 +329,10 @@ export const PRODUCTS: Product[] = [
     careGuide: 'Descale every 90 days. Backflush weekly. 3-year motor and boiler warranty.',
     deliveryInfo: 'Includes tamper, milk pitcher and filter baskets. Insured fragile shipping.',
     category: 'household',
-    subCategory: 'coffee-machine',
+    catalogCategory: 'household',
+    subCategory: 'kitchen appliances',
+    catalogType: 'espresso machines',
+    demography: 'general',
     type: 'kitchen',
     variants: [
       {
@@ -325,7 +343,7 @@ export const PRODUCTS: Product[] = [
           { size: 'With Grinder Set', stock: 4 },
         ],
         images: [
-           'https://res.cloudinary.com/dymnrefpr/image/upload/v1794215266/odeon_espresso_machine_1.jpg',
+          'https://res.cloudinary.com/dymnrefpr/image/upload/v1794215266/odeon_espresso_machine_1.jpg',
           'https://res.cloudinary.com/dymnrefpr/image/upload/v1794215266/odeon_espresso_machine_2.jpg',
           'https://res.cloudinary.com/dymnrefpr/image/upload/v1794215266/odeon_espresso_machine_3.jpg',
           'https://res.cloudinary.com/dymnrefpr/image/upload/v1794215266/odeon_espresso_machine_4.jpg',
@@ -356,7 +374,10 @@ export const PRODUCTS: Product[] = [
     careGuide: 'Wipe handles after training. Keep gears free of dust. 5-year plate guarantee.',
     deliveryInfo: 'Heavy goods delivery in double-wall cartons with doorstep placement.',
     category: 'sports',
-    subCategory: 'strength-training',
+    catalogCategory: 'sports & fitness',
+    subCategory: 'strength training',
+    catalogType: 'adjustable dumbbells',
+    demography: 'general',
     type: 'home-gym',
     variants: [
       {
@@ -368,10 +389,10 @@ export const PRODUCTS: Product[] = [
           { size: 'Pair + Floor Stand', stock: 5 },
         ],
         images: [
-            'https://res.cloudinary.com/dymnrefpr/image/upload/v1794215266/axon_dumbbells_1.jpg',
-            'https://res.cloudinary.com/dymnrefpr/image/upload/v1794215266/axon_dumbbells_2.jpg',
-            'https://res.cloudinary.com/dymnrefpr/image/upload/v1794215266/axon_dumbbells_3.jpg',
-            'https://res.cloudinary.com/dymnrefpr/image/upload/v1794215266/axon_dumbbells_4.jpg',
+          'https://res.cloudinary.com/dymnrefpr/image/upload/v1794215266/axon_dumbbells_1.jpg',
+          'https://res.cloudinary.com/dymnrefpr/image/upload/v1794215266/axon_dumbbells_2.jpg',
+          'https://res.cloudinary.com/dymnrefpr/image/upload/v1794215266/axon_dumbbells_3.jpg',
+          'https://res.cloudinary.com/dymnrefpr/image/upload/v1794215266/axon_dumbbells_4.jpg',
         ],
       },
     ],
@@ -399,7 +420,9 @@ export const PRODUCTS: Product[] = [
     careGuide: 'Use 3-4 drops of oil daily. Store below 30°C.',
     deliveryInfo: 'Ships in 1-2 business days in discreet gift packaging.',
     category: 'mens-care',
-    subCategory: 'grooming',
+    catalogCategory: 'grooming',
+    subCategory: 'beard care',
+    catalogType: 'beard grooming kits',
     demography: 'mens',
     type: 'beard',
     variants: [
@@ -410,10 +433,10 @@ export const PRODUCTS: Product[] = [
           { size: 'Deluxe Kit', stock: 22 },
         ],
         images: [
-            'https://res.cloudinary.com/dymnrefpr/image/upload/v1794215266/complete_beard_grooming_kit_1.jpg',
-            'https://res.cloudinary.com/dymnrefpr/image/upload/v1794215266/complete_beard_grooming_kit_2.jpg',
-            'https://res.cloudinary.com/dymnrefpr/image/upload/v1794215266/complete_beard_grooming_kit_3.jpg',
-            'https://res.cloudinary.com/dymnrefpr/image/upload/v1794215266/complete_beard_grooming_kit_4.jpg',
+          'https://res.cloudinary.com/dymnrefpr/image/upload/v1794215266/complete_beard_grooming_kit_1.jpg',
+          'https://res.cloudinary.com/dymnrefpr/image/upload/v1794215266/complete_beard_grooming_kit_2.jpg',
+          'https://res.cloudinary.com/dymnrefpr/image/upload/v1794215266/complete_beard_grooming_kit_3.jpg',
+          'https://res.cloudinary.com/dymnrefpr/image/upload/v1794215266/complete_beard_grooming_kit_4.jpg',
         ],
       },
     ],
@@ -440,7 +463,9 @@ export const PRODUCTS: Product[] = [
     careGuide: 'Apply 3-4 drops morning and night on damp skin. Store away from sunlight.',
     deliveryInfo: 'Dispatched in eco-friendly protective packaging.',
     category: 'womens-care',
+    catalogCategory: 'beauty & personal care',
     subCategory: 'skincare',
+    catalogType: 'serums',
     demography: 'womens',
     type: 'serum',
     variants: [
@@ -484,8 +509,10 @@ export const PRODUCTS: Product[] = [
     careGuide: 'Clean the rear filter monthly. 2-year warranty.',
     deliveryInfo: 'Ships in a rigid presentation case.',
     category: 'hair-care',
-    subCategory: 'hair-dryer',
-    demography: 'unisex',
+    catalogCategory: 'hair care',
+    subCategory: 'styling tools',
+    catalogType: 'hair dryers',
+    demography: 'mens',
     type: 'styling',
     variants: [
       {
@@ -525,8 +552,10 @@ export const PRODUCTS: Product[] = [
     careGuide: 'Apply 2-3 drops to damp or dry ends. Store in a cool place.',
     deliveryInfo: 'Delivered in 1-3 business days.',
     category: 'hair-care',
-    subCategory: 'hair-oil',
-    demography: 'unisex',
+    catalogCategory: 'hair care',
+    subCategory: 'hair oils & serums',
+    catalogType: 'argan oil',
+    demography: 'womens',
     type: 'treatment',
     variants: [
       {

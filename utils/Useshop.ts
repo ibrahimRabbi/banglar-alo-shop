@@ -30,11 +30,12 @@ export const useDepartment = (): DepartmentType => {
 };
 
 export const useSetDepartment = () => {
+     
     const router = useRouter();
     return useCallback(
-        (dept: DepartmentType) => {
-            const qs = dept === 'all' ? '' : `?department=${dept}`;
-            router.push(`/${qs}#catalog-section`);
+        (dept:any) => {
+            const qs = dept === 'all' ? '' : `/products?demography=${dept?.demography}&category=${dept?.key}`;
+            router.push(`${qs}`);
         },
         [router]
     );

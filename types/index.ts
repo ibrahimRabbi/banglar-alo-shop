@@ -1,40 +1,35 @@
 // Framework-agnostic models. Plain interfaces only, so the same file
 // can be copied into an Angular project (or used as the API contract).
+import type { CategoryDemography } from '@/data/categories';
 
-export type Category =
-    | 'clothing'
-    | 'grocery'
-    | 'electronics'
-    | 'household'
-    | 'sports'
-    | 'mens-care'
-    | 'womens-care'
-    | 'hair-care';
+/** womens | mens | kids | general  (same as the taxonomy in categories.ts) */
+export type Demography = CategoryDemography;
 
-export type DepartmentType = Category | 'all';
+ 
+export type Category = string;
 
-export type Demography = 'mens' | 'womens' | 'kids' | 'unisex' | 'general';
+/** Top-level storefront sections (matches CATEGORY_SECTIONS keys in categories.ts) */
+export type SectionKey =
+    | 'womens'| 'mens'| 'kids'| 'grocery'| 'electronics'| 'household'| 'sports'| 'hair-care';
 
-export type ListingTag =
-    | 'new-arrival'
-    | 'features'
-    | 'mega-offer'
-    | 'best-seller'
-    | 'flash-deal';
+export type DepartmentType = SectionKey | 'all';
+
+export type ListingTag =| 'new-arrival'| 'features'| 'mega-offer'| 'best-seller'| 'flash-deal';
 
 export interface SizeStock {
-    size: string; // "M", "1 kg", "30ml", "Standard Edition" ...
+    size: string;  
     stock: number;
     _id?: string;
 }
 
 export interface Variant {
     _id?: string;
-    color: string; // use "Standard" when a product has no colour options
+    color: string;  
     colorHex?: string;
     sizes: SizeStock[];
     images: string[];
 }
+
 
 export interface Product {
     _id: string;
@@ -47,27 +42,24 @@ export interface Product {
     previous_price?: number;
     coverImage: string;
     sizeGuide?: string;
-
+    demography: Demography;
     category: Category;
     subCategory: string;
-    demography?: Demography;
-    type?: string; // e.g. "embroidery", "organic", "wireless"
-    optionLabel?: string; // e.g. "Select Size" (na dile category theke auto hoy)
-
+    type: string;
+    catalogCategory?: string;
+    catalogType?: string;
+    optionLabel?: string; 
     materials: string[];
     details: string[];
     careGuide: string;
     deliveryInfo: string;
-
     variants: Variant[];
-    listing: ListingTag[]; // replaces isFeatured / isMegaOffer booleans
-
+    listing: ListingTag[];  
     rating?: number;
     reviewsCount?: number;
     badge?: string;
     isActive?: boolean;
-
-    createdAt: string; // ISO string
+    createdAt: string; 
     updatedAt: string;
 }
 
@@ -91,11 +83,14 @@ export interface WishlistItem {
     category?: string;
 }
 
+/** A storefront section (Women's, Men's, Kids & Baby, Grocery ...) */
 export interface Department {
-    key: Category;
+    key: SectionKey;
     label: string;
     iconName: string;
     demography: Demography;
+    /** if set, the section only covers these categories of its demography */
+    categories?: string[];
     count: number;
     image: string;
     tagline: string;

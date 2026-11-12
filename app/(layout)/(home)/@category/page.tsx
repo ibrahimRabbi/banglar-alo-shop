@@ -15,7 +15,7 @@ export const CategoryShowcase: React.FC = () => {
                         <h2 className="text-xl sm:text-2xl lg:text-3xl font-light uppercase tracking-[0.16em] text-zinc-900">Explore By Category</h2>
                     </div>
                     <p className="text-xs font-light text-zinc-500 tracking-wide mt-2 sm:mt-0 max-w-md">
-                        Clothing, grocery, electronics, household, sports, men&apos;s care, women&apos;s care and hair care.
+                        {DEPARTMENTS.map((dept) => dept.label).join(', ')}.
                     </p>
                 </div>
 

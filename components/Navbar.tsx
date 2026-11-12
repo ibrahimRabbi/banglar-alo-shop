@@ -30,17 +30,15 @@ const NavbarInner: React.FC = () => {
   const onLogout = logoutUser;
   const onViewDeals = scrollToDeals;
   const announcement = 'MULTI-DEPARTMENT STOREFRONT · CASH ON DELIVERY & FREE SHIPPING OVER ৳ 3,000';
-  const quickLinkCount = 6; // desktop bar-e koyta department dekhabe
+  const quickLinkCount = 6;  
   const [mobileOpen, setMobileOpen] = useState(false);
   const [userDropdownOpen, setUserDropdownOpen] = useState(false);
   const [allDeptsOpen, setAllDeptsOpen] = useState(false);
 
-  const selectedLabel =
-    selectedDepartment === 'all'
-      ? 'All Departments'
+  const selectedLabel = selectedDepartment === 'all' ? 'All Departments'
       : departments.find((d) => d.key === selectedDepartment)?.label ?? selectedDepartment;
 
-  const handleDeptSelect = (dept: DepartmentType) => {
+  const handleDeptSelect = (dept:any) => {
     onSelectDepartment(dept);
     setMobileOpen(false);
     setAllDeptsOpen(false);
@@ -193,8 +191,17 @@ const NavbarInner: React.FC = () => {
               {departments.slice(0, quickLinkCount).map((dept) => (
                 <button
                   key={dept.key}
-                  onClick={() => handleDeptSelect(dept.key)}
+                  onClick={() => handleDeptSelect(dept)}
                   className={linkClass(selectedDepartment === dept.key)}
+                >
+                  {dept.label}
+                </button>
+              ))}
+              {departments.slice(quickLinkCount).map((dept) => (
+                <button
+                  key={dept.key}
+                  onClick={() => handleDeptSelect(dept.key)}
+                  className={`hidden xl:inline-flex ${linkClass(selectedDepartment === dept.key)}`}
                 >
                   {dept.label}
                 </button>
@@ -297,7 +304,7 @@ const NavbarInner: React.FC = () => {
 const Navbar: React.FC = () => (
   <Suspense fallback={null}>
     <NavbarInner />
-  </Suspense>  
+  </Suspense>
 );
 
 export default Navbar;
