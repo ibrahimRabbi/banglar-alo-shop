@@ -5,7 +5,6 @@ import { usePathname } from 'next/navigation';
 import { Search, Heart, User, ChevronDown, ChevronRight, X, Sparkles } from 'lucide-react';
 import { BsHandbag } from 'react-icons/bs';
 import { HiOutlineBars3BottomLeft } from 'react-icons/hi2';
-import { DepartmentType } from '@/types';
 import { DEPARTMENTS } from '@/data/storeContent';
 import { useAuth, useCart, useDepartment, useGoHome, useSetDepartment, useWishlist } from '@/utils/Useshop';
 import { logoutUser } from '@/utils/auth';
@@ -14,8 +13,15 @@ import { openPanel } from '@/utils/Uipanal';
 const scrollToDeals = () =>
   document.getElementById('mega-offers-section')?.scrollIntoView({ behavior: 'smooth' });
 
+
+
+
+
+
+
+
 const NavbarInner: React.FC = () => {
-  const departments = DEPARTMENTS;
+
   const selectedDepartment = useDepartment();
   const { count: cartCount } = useCart();
   const wishlistCount = useWishlist().length;
@@ -36,7 +42,7 @@ const NavbarInner: React.FC = () => {
   const [allDeptsOpen, setAllDeptsOpen] = useState(false);
 
   const selectedLabel = selectedDepartment === 'all' ? 'All Departments'
-      : departments.find((d) => d.key === selectedDepartment)?.label ?? selectedDepartment;
+    : DEPARTMENTS.find((d) => d.key === selectedDepartment)?.label ?? selectedDepartment;
 
   const handleDeptSelect = (dept:any) => {
     onSelectDepartment(dept);
@@ -169,7 +175,7 @@ const NavbarInner: React.FC = () => {
 
                 {allDeptsOpen && (
                   <div className="absolute top-full left-0 mt-0.5 w-60 bg-white border border-zinc-200 shadow-xl py-2 z-50">
-                    {departments.map((dept) => (
+                    {DEPARTMENTS.map((dept) => (
                       <button
                         key={dept.key}
                         onClick={() => handleDeptSelect(dept.key)}
@@ -188,7 +194,7 @@ const NavbarInner: React.FC = () => {
                 All
               </button>
 
-              {departments.slice(0, quickLinkCount).map((dept) => (
+              {DEPARTMENTS.slice(0, quickLinkCount).map((dept) => (
                 <button
                   key={dept.key}
                   onClick={() => handleDeptSelect(dept)}
@@ -197,7 +203,7 @@ const NavbarInner: React.FC = () => {
                   {dept.label}
                 </button>
               ))}
-              {departments.slice(quickLinkCount).map((dept) => (
+              {DEPARTMENTS.slice(quickLinkCount).map((dept) => (
                 <button
                   key={dept.key}
                   onClick={() => handleDeptSelect(dept.key)}
@@ -249,7 +255,7 @@ const NavbarInner: React.FC = () => {
               <ChevronRight className="w-3.5 h-3.5 text-zinc-400" />
             </button>
 
-            {departments.map((dept) => (
+            {DEPARTMENTS.map((dept) => (
               <button
                 key={dept.key}
                 onClick={() => handleDeptSelect(dept.key)}

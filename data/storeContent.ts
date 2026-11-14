@@ -1,7 +1,5 @@
 // import { Department, HeroSlide } from '@/types';
 
-
-
 // export const HERO_SLIDES: HeroSlide[] = [
 //     { id: 1, title: 'THE EVERYTHING PLATFORM', subtitle: 'BAIT TRADITIONAL STOREFRONT', tagline: 'Clothing, grocery, electronics, household, sports and personal care in one place.', cta: 'SHOP ALL DEPARTMENTS', linkDepartment: 'all', image: 'https://res.cloudinary.com/dymnrefpr/image/upload/v1794307402/nrixiidyysiplhcxun2u.jpg' },
 //     { id: 2, title: 'AUDIO & SMART HARDWARE', subtitle: 'PRECISION ELECTRONICS', tagline: 'Lossless acoustics, active noise cancellation and fast charging.', cta: 'EXPLORE ELECTRONICS', linkDepartment: 'electronics', image: 'https://res.cloudinary.com/dymnrefpr/image/upload/v1794307531/jy1ebiw5ajnhusjcpzc9.jpg' },
@@ -32,7 +30,6 @@ export const HERO_SLIDES: HeroSlide[] = [
     { id: 4, title: 'ATELIER CARE & WELLNESS', subtitle: "WOMEN'S BEAUTY & HAIR CARE", tagline: 'Botanical serums, ionic hair tools and daily rituals.', cta: "EXPLORE WOMEN'S", linkDepartment: 'womens', image: 'https://res.cloudinary.com/dymnrefpr/image/upload/v1794307591/eph9cvjd38ggtntdm1ad.jpg' },
 ];
 
- 
 const DEPARTMENT_META: Record<SectionKey, Pick<Department, 'iconName' | 'count' | 'image' | 'tagline'>> = {
     womens: {
         iconName: 'HeartHandshake',
@@ -49,7 +46,7 @@ const DEPARTMENT_META: Record<SectionKey, Pick<Department, 'iconName' | 'count' 
     kids: {
         iconName: 'Baby',
         count: 40,
-        image: '/images/departments/kids.jpg',  
+        image: 'https://res.cloudinary.com/dymnrefpr/image/upload/v1794648236/iufbgeyrlztrtzyhr3n2.jpg',
         tagline: 'Clothing, toys, baby care and school essentials.',
     },
     grocery: {
@@ -92,17 +89,22 @@ export const DEPARTMENTS: Department[] = CATEGORY_SECTIONS.map((s) => ({
     ...DEPARTMENT_META[s.key as SectionKey],
 }));
 
- 
-export const getDepartmentKey = (p: Pick<Product, 'demography' | 'category'>): SectionKey | undefined =>
-    DEPARTMENTS.find((d) => d.demography === p.demography && (!d.categories || d.categories.includes(p.category)))?.key;
+const inDepartment = (p: Pick<Product, 'demography' | 'category'>, d: Department) =>
+    d.demography === p.demography && (!d.categories || d.categories.includes(p.category));
 
- 
-export const productMatchesDepartment = (p: Pick<Product, 'demography' | 'category'>, key: DepartmentType): boolean => {
-    if (key === 'all') return true;
-    return getDepartmentKey(p) === key;
+/** Shobcheye specific department (category-wala age): women's hair care -> 'hair-care', women's clothing -> 'womens' */
+export const getDepartmentKey = (p: Pick<Product, 'demography' | 'category'>): SectionKey | undefined => {
+    const hits = DEPARTMENTS.filter((d) => inDepartment(p, d));
+    return (hits.find((d) => d.categories) ?? hits[0])?.key;
 };
 
- 
+/** Ek product ekadhik department-e thakte pare (women's hair care: "womens" ar "hair-care" dutoi) */
+export const productMatchesDepartment = (p: Pick<Product, 'demography' | 'category'>, key: DepartmentType): boolean => {
+    if (key === 'all') return true;
+    const d = DEPARTMENTS.find((x) => x.key === key);
+    return !!d && inDepartment(p, d);
+};
+
 export const PRODUCTS_ROUTE = '/products';
 
 export const DEMOGRAPHY_LABEL: Record<string, string> = {
@@ -112,7 +114,6 @@ export const DEMOGRAPHY_LABEL: Record<string, string> = {
     general: 'General',
 };
 
- 
 export const productsHref = (p: { demography?: string; category?: string; subCategory?: string; type?: string; filter?: string }) => {
     const q = new URLSearchParams();
     if (p.demography) q.set('demography', p.demography);
@@ -136,7 +137,6 @@ export interface MenuGroup {
     links: { label: string; href: string }[];
 }
 
- 
 export const getMenuGroups = (dept: Department): MenuGroup[] => {
     const entries = Object.entries(getSectionTree(dept));
 

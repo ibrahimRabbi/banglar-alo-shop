@@ -11,7 +11,7 @@ import ProductCard from '@/components/ProductCard';
 import CategorySidebar from '@/components/Categorysidebar';
 import type { ListingTag, Product } from '@/types';
 
- 
+
 
 type SortKey = 'featured' | 'price-asc' | 'price-desc' | 'rating' | 'newest';
 
@@ -28,7 +28,7 @@ interface Query {
     category: string | null;
     subCategory: string | null;
     type: string | null;
-    filter: string | null;  
+    filter: string | null;
 }
 
 // Reads from products.ts today. When you move to an API, only this function changes.
@@ -57,7 +57,7 @@ const queryProducts = (q: Query, sort: SortKey): Product[] => {
     }
 };
 
- 
+
 
 const NoData = ({ category, subCategory }: { category: string | null; subCategory: string | null }) => (
     <motion.div
@@ -107,7 +107,7 @@ const NoData = ({ category, subCategory }: { category: string | null; subCategor
         </div>
     </motion.div>
 );
- 
+
 
 const PageContent = () => {
     const sp = useSearchParams();
@@ -125,25 +125,8 @@ const PageContent = () => {
         () => queryProducts({ demography, category, subCategory, type, filter }, sort),
         [demography, category, subCategory, type, filter, sort]
     );
-
-    // Breadcrumb: each step links to the level above it
-    const crumbs = useMemo(() => {
-        const list: { label: string; href: string }[] = [{ label: 'All', href: PRODUCTS_ROUTE }];
-        if (demography && demography !== 'general') {
-            list.push({ label: DEMOGRAPHY_LABEL[demography] ?? demography, href: productsHref({ demography }) });
-        }
-        if (category) list.push({ label: category, href: productsHref({ demography: demography ?? undefined, category }) });
-        if (subCategory)
-            list.push({ label: subCategory, href: productsHref({ demography: demography ?? undefined, category: category ?? undefined, subCategory }) });
-        if (type)
-            list.push({
-                label: type,
-                href: productsHref({ demography: demography ?? undefined, category: category ?? undefined, subCategory: subCategory ?? undefined, type }),
-            });
-        return list;
-    }, [demography, category, subCategory, type]);
-
-    const title = type ?? subCategory ?? category ?? (demography ? DEMOGRAPHY_LABEL[demography] : null) ?? 'All Products';
+   
+   
     const hasSelection = !!(demography || category || subCategory || type || filter);
 
     return (
@@ -151,7 +134,7 @@ const PageContent = () => {
             className="min-h-screen mt-20 sm:mt-24 md:mt-32 lg:mt-36 mb-16
         w-[95%] sm:w-[95%] md:w-[95%] lg:w-[90%] xl:w-[80%] mx-auto"
         >
-           
+
             {/* Toolbar */}
             <div className="flex items-center justify-between mb-5 gap-3">
                 <p className="text-[10px] uppercase tracking-[0.2em] text-zinc-400">{products.length} items</p>

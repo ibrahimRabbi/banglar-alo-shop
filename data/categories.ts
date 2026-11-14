@@ -58,6 +58,16 @@ export const CATEGORY_DOCS: CategoryDoc[] = [
                 fragrances: ['perfumes', 'body mists', 'deodorants', 'roll-ons'],
                 'feminine hygiene': ['sanitary pads', 'panty liners', 'intimate wash', 'menstrual cups'],
             },
+            'hair-care': {
+                shampoo: ['sulfate-free shampoo', 'anti-dandruff shampoo', 'volumizing shampoo', 'color-protect shampoo'],
+                conditioner: ['moisturizing conditioner', 'leave-in conditioner', 'color-protect conditioner', 'deep conditioner'],
+                'hair oils & serums': ['coconut oil', 'argan oil', 'hair serum', 'hair tonic', 'amla oil'],
+            },
+            'womens-care': {
+                'shaving & hair removal': ['razors', 'wax strips', 'epilators', 'shaving creams'],
+                'body care': ['body scrubs', 'body lotions', 'body oils', 'hand creams'],
+                'wellness & supplements': ['vitamins', 'herbal supplements', 'protein powders', 'detox teas'],
+            },
         },
     },
     {
@@ -103,11 +113,17 @@ export const CATEGORY_DOCS: CategoryDoc[] = [
             },
             grooming: {
                 shaving: ['razors', 'shaving foam & gel', 'aftershave', 'electric shavers'],
-                'beard care': ['beard oil', 'beard balm', 'beard wash', 'combs & brushes', 'beard grooming kits'],
+                'beard care': ['beard oil', 'beard balm', 'beard wash', 'combs & brushes',
+                'beard-grooming-kits'],
                 'trimmers & grooming tools': ['beard trimmers', 'hair clippers', 'nose & ear trimmers', 'multi-grooming trimmers'],
                 skincare: ['face wash', 'moisturizers', 'sunscreen', 'face scrubs', 'after-shave balm'],
                 fragrances: ['perfumes', 'deodorants', 'body sprays', 'attar'],
                 'bath & body': ['body wash', 'soaps', 'talcum powder', 'body lotion'],
+            },
+            'hair-care': {
+                shampoo: ['anti-dandruff shampoo', 'volumizing shampoo', 'color-protect shampoo', 'sulfate-free shampoo'],
+                conditioner: ['moisturizing conditioner', 'leave-in conditioner', 'color-protect conditioner', 'deep conditioner'],
+                'hair oils & serums': ['coconut oil', 'argan oil', 'hair serum', 'hair tonic', 'amla oil'],
             },
         },
     },
@@ -256,7 +272,7 @@ export interface CategorySection {
     key: string;
     label: string;
     demography: CategoryDemography;
-    /** na dile oi demography-r shob category */
+    
     categories?: string[];
 }
 
@@ -267,8 +283,8 @@ export const CATEGORY_SECTIONS: CategorySection[] = [
     { key: 'grocery', label: 'Grocery', demography: 'general', categories: ['grocery'] },
     { key: 'electronics', label: 'Electronics', demography: 'general', categories: ['electronics'] },
     { key: 'household', label: 'Household', demography: 'general', categories: ['household'] },
-    { key: 'sports', label: 'Sports & Fitness', demography: 'general', categories: ['sports & fitness'] },
-    { key: 'hair-care', label: 'Hair Care', demography: 'general', categories: ['hair care'] },
+    { key: 'sports', label: 'Sports & Fitness', demography: 'mens', categories: ['sports & fitness'] },
+    { key: 'hair-care', label: 'Hair Care', demography: 'womens', categories: ['hair-care'] },
 ];
 
 // ───────── Helpers (kono framework lage na) ─────────

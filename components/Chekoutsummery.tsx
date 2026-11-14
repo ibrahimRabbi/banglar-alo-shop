@@ -44,56 +44,16 @@ export const CheckoutOrderSummary: React.FC<Props> = ({ isLoggedIn, selectedAddr
         if (!isLoggedIn) {
             setAuthModalOpen(true);
             return;
-        }
-        if (!selectedAddress?._id) {
-            showToast('Please select a delivery address before proceeding.', 'error');
-            return;
-        }
-        if (items.length === 0) {
-            showToast('Your cart is empty.', 'error');
+        }       
+        if (!selectedAddress) {
+            showToast('Please select a shipping address.', 'error');
             return;
         }
 
         setIsOrdering(true);
         setErrorMessage(null);
-        const orderData = {
-            items,
-            totalItems: count,
-            subtotal,
-            totalAmount: total,
-            shippingCharge: shipping,
-            deliverDetails: selectedAddress._id,
-            address: selectedAddress,
-        };
-
-        try {
-            const res = await createOrder(orderData);
-            if (res.status === 201) {
-                showToast('Order completed successfully', 'success');
-                onOrderPlaced?.();
-                clearCart();
-
-                // GTM purchase event (dataLayer na thakle kichu hoy na)
-                const w = window as unknown as { dataLayer?: unknown[] };
-                w.dataLayer = w.dataLayer || [];
-                w.dataLayer.push({ ecommerce: null });
-                w.dataLayer.push({
-                    event: 'purchase',
-                    ecommerce: {
-                        transaction_id: res.data._id,
-                        currency: 'BDT',
-                        value: total,
-                        items: orderData.items.map((i) => ({ item_id: i.productId, item_name: i.title, price: i.price, quantity: i.quantity })),
-                    },
-                });
-
-                setTimeout(() => router.replace('/success'), 1000);
-                return;  
-            }
-        } catch (err) {
-            setErrorMessage((err as Error)?.message || 'You have a pending order. Please wait for a while.');
-        }
-        setIsOrdering(false);
+        router.push('/proced?step=payment');
+       
     };
 
     return (

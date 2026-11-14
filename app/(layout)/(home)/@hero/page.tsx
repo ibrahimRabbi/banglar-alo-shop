@@ -58,7 +58,7 @@ export const HeroCarousel: React.FC = () => {
 
                     <motion.div key={`btn-${slide.id}`} initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.4 }}
                         className="mt-6 sm:mt-8 flex items-center gap-3 sm:gap-4">
-                        <button onClick={() => onShop(slide.linkDepartment)}
+                        <button onClick={() => onShop(slide?.linkDepartment)}
                             className="bg-white text-zinc-950 hover:bg-zinc-100 px-6 sm:px-8 py-3.5 sm:py-4 text-[10px] sm:text-xs uppercase tracking-[0.25em] font-light transition-all active:scale-95 cursor-pointer shadow-md">
                             {slide.cta}
                         </button>

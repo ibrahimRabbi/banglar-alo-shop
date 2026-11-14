@@ -11,8 +11,8 @@ export const addToCart = (item: Omit<CartItem, 'quantity'>, qty = 1) => {
     const idx = cart.findIndex((c) => c.productId === item.productId && c.color === item.color && c.size === item.size);
     if (idx !== -1) cart[idx] = { ...cart[idx], quantity: cart[idx].quantity + qty };
     else cart.push({ ...item, quantity: qty });
-    cartStore.set(cart); // localStorage ('guestCart') e save
-    openPanel('cart'); // save hoyar por cart drawer automatic khule
+    cartStore.set(cart); 
+    openPanel('cart');
 };
 
 export const updateCartQuantity = (index: number, delta: number) => {

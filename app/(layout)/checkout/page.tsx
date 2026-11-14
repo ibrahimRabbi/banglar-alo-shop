@@ -12,9 +12,8 @@ import CheckoutOrderSummary from '@/components/Chekoutsummery';
 const GUEST_ADDRESS_KEY = 'guestAddresses';
 
 export default function CheckoutPage() {
-    // TODO: asol user/auth state diye replace koro (ekhon shudhu placeholder).
-    // true korle order place flow test kora jay; false thakle "Complete Purchase" sign-in modal khole.
-    const isLoggedIn = false;
+   
+    const isLoggedIn = true;
 
     const { items } = useCart();
     const [ready, setReady] = useState(false);
@@ -23,8 +22,7 @@ export default function CheckoutPage() {
     const [selectedAddress, setSelectedAddress] = useState<Address | null>(null);
     const [modalOpen, setModalOpen] = useState(false);
 
-    // localStorage theke address load (guest address)
-    // TODO: isLoggedIn true hole ekhane API theke user-er address ana hobe
+    
     useEffect(() => {
         try {
             setAddresses(JSON.parse(localStorage.getItem(GUEST_ADDRESS_KEY) || '[]'));
@@ -33,8 +31,7 @@ export default function CheckoutPage() {
         }
         setReady(true);
     }, []);
-
-    // Address thakle prothomta auto-select; na thakle modal khule
+ 
     useEffect(() => {
         if (!ready) return;
         if (addresses.length > 0) {
