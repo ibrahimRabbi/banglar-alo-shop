@@ -1,10 +1,7 @@
-// Framework-agnostic models. Plain interfaces only, so the same file
-// can be copied into an Angular project (or used as the API contract).
 
-/** Taxonomy-r category key (data/categories.ts): 'clothing', 'footwear', 'grocery', 'hair care' ... */
 export type Category = string;
 
-/** Top-level section (nav / department): data/categories.ts-er CATEGORY_SECTIONS */
+
 export type SectionKey = 'womens' | 'mens' | 'kids' | 'grocery' | 'electronics' | 'household' | 'sports' | 'hair-care';
 
 export type DepartmentType = SectionKey | 'all';
@@ -21,7 +18,7 @@ export interface SizeStock {
 
 export interface Variant {
     _id?: string;
-    color: string; // use "Standard" when a product has no colour options
+    color: string; 
     colorHex?: string;
     sizes: SizeStock[];
     images: string[];
@@ -62,7 +59,7 @@ export interface Product {
     badge?: string;
     isActive?: boolean;
 
-    createdAt: string; // ISO string
+    createdAt: string; 
     updatedAt: string;
 }
 

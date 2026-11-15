@@ -122,7 +122,7 @@ export const Footer: React.FC = () => {
 
         {/* Bottom bar */}
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between text-[11px] font-light text-zinc-500 gap-3">
-          <p>© {new Date().getFullYear()} BAIT Marketplace Inc. All rights reserved.</p>
+          <p>© 2026 BAIT Marketplace Inc. All rights reserved.</p>
           <div className="flex items-center gap-6">
             <span>Official Authorised Store</span>
             <span>All Prices in BDT (৳)</span>

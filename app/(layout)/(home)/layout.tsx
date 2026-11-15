@@ -4,19 +4,19 @@ const Layout = ({
     hero,
     category,
     megaoffer,
-    featuredProducts,
+    featuresProducts,
 }: { 
     hero: ReactNode;
     category: ReactNode;
     megaoffer: ReactNode;
-    featuredProducts: ReactNode;
+    featuresProducts: ReactNode;
 }) => {
     return (
         <div> 
             {hero}
             {category}
             {megaoffer}
-            {featuredProducts}
+            {featuresProducts}
         </div>
     );
 };

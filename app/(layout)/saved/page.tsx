@@ -12,12 +12,12 @@ import { useWishlist } from '@/utils/Useshop';
 
 interface SavedEntry {
     saved: WishlistItem;
-    product?: Product; // products.ts-e na thakle (remove hoye gele) undefined
+    product?: Product;  
 }
 
 export const SavedProducts: React.FC = () => {
     const wishlist = useWishlist();
-    // localStorage client-e porhe, tai hydrate hobar age empty-state flash na kore skeleton dekhai
+    
     const [ready, setReady] = useState(false);
     useEffect(() => setReady(true), []);
 
