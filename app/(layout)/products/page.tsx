@@ -131,9 +131,8 @@ const PageContent = () => {
 
     return (
         <section
-            className="min-h-screen mt-20 sm:mt-24 md:mt-32 lg:mt-36 mb-16
-        w-[95%] sm:w-[95%] md:w-[95%] lg:w-[90%] xl:w-[80%] mx-auto"
-        >
+            className="min-h-screen mt-32 lg:mt-36 mb-16
+        w-[95%] sm:w-[95%] md:w-[95%] lg:w-[90%] xl:w-[80%] mx-auto">
 
             {/* Toolbar */}
             <div className="flex items-center justify-between mb-5 gap-3">

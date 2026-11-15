@@ -2,7 +2,7 @@
 import React, { Suspense, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Search, Heart, User, ChevronDown, ChevronRight, X, Sparkles } from 'lucide-react';
+import {Search, Heart, User, ChevronDown, ChevronRight, X, Sparkles, Store, ArrowUpRight } from 'lucide-react';
 import { BsHandbag } from 'react-icons/bs';
 import { HiOutlineBars3BottomLeft } from 'react-icons/hi2';
 import { DEPARTMENTS } from '@/data/storeContent';
@@ -103,6 +103,16 @@ const NavbarInner: React.FC = () => {
               <Search className="w-5 h-5" />
             </button>
 
+            {/* Become a Seller */}
+            <Link
+              href="/create-seller"
+              className="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 bg-zinc-900 text-white text-[10px] uppercase tracking-[0.16em] font-light hover:bg-zinc-700 transition-colors"
+            >
+              <Store className="w-3.5 h-3.5" />
+              <span>Become a Seller</span>
+              <ArrowUpRight className="w-3 h-3 text-zinc-400" />
+            </Link>
+
             {/* Account */}
             <div className="relative">
               <button
@@ -155,6 +165,7 @@ const NavbarInner: React.FC = () => {
                 </span>
               )}
             </button>
+           
           </div>
         </div>
 

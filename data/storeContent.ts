@@ -79,6 +79,19 @@ const DEPARTMENT_META: Record<SectionKey, Pick<Department, 'iconName' | 'count' 
         image: 'https://res.cloudinary.com/dymnrefpr/image/upload/v1794308045/ie3evf3je1insy1qpbpy.jpg',
         tagline: 'Dryers, oils and scalp treatments.',
     },
+    stationary: {
+        iconName: 'Pencil',
+        count: 0,
+        image: 'https://res.cloudinary.com/dymnrefpr/image/upload/v1794743003/sqolenjceb1qzcpel6wb.jpg',
+        tagline: 'School, office and creative stationery essentials.',
+    },
+
+    'printing-packaging': {
+        iconName: 'Package',
+        count: 0,
+        image: 'https://res.cloudinary.com/dymnrefpr/image/upload/v1794741187/nrbfocfhvg2lkohitcfi.jpg',
+        tagline: 'Professional printing and product packaging solutions.',
+    },
 };
 
 export const DEPARTMENTS: Department[] = CATEGORY_SECTIONS.map((s) => ({

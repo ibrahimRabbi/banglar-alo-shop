@@ -1,7 +1,7 @@
- 
+
 
 export type CategoryDemography = 'womens' | 'mens' | 'kids' | 'general';
-export type SubCategoryTree = Record<string, string[]>;  
+export type SubCategoryTree = Record<string, string[]>;
 export interface CategoryDoc {
     demography: CategoryDemography;
     categories: Record<string, SubCategoryTree>;
@@ -51,19 +51,18 @@ export const CATEGORY_DOCS: CategoryDoc[] = [
                 'jackets & hoodies': ['track jackets', 'zip hoodies', 'sweatshirts', 'windcheaters'],
                 'sports shoes': ['running shoes', 'walking shoes', 'training shoes', 'gym shoes'],
             },
-            'beauty & personal care': {
-                skincare: ['face wash', 'serums', 'moisturizers', 'sunscreen', 'face masks'],
-                makeup: ['foundation & concealer', 'lipsticks', 'eyeliner & kajal', 'mascara', 'nail polish'],
-                'bath & body': ['body wash', 'body lotions', 'body scrubs', 'soaps', 'body oils'],
-                fragrances: ['perfumes', 'body mists', 'deodorants', 'roll-ons'],
-                'feminine hygiene': ['sanitary pads', 'panty liners', 'intimate wash', 'menstrual cups'],
-            },
+
             'hair-care': {
                 shampoo: ['sulfate-free shampoo', 'anti-dandruff shampoo', 'volumizing shampoo', 'color-protect shampoo'],
                 conditioner: ['moisturizing conditioner', 'leave-in conditioner', 'color-protect conditioner', 'deep conditioner'],
                 'hair oils & serums': ['coconut oil', 'argan oil', 'hair serum', 'hair tonic', 'amla oil'],
             },
             'womens-care': {
+                skincare: ['face wash', 'serums', 'moisturizers', 'sunscreen', 'face masks'],
+                makeup: ['foundation & concealer', 'lipsticks', 'eyeliner & kajal', 'mascara', 'nail polish'],
+                'bath & body': ['body wash', 'body lotions', 'body scrubs', 'soaps', 'body oils'],
+                fragrances: ['perfumes', 'body mists', 'deodorants', 'roll-ons'],
+                'feminine hygiene': ['sanitary pads', 'panty liners', 'intimate wash', 'menstrual cups'],
                 'shaving & hair removal': ['razors', 'wax strips', 'epilators', 'shaving creams'],
                 'body care': ['body scrubs', 'body lotions', 'body oils', 'hand creams'],
                 'wellness & supplements': ['vitamins', 'herbal supplements', 'protein powders', 'detox teas'],
@@ -104,17 +103,17 @@ export const CATEGORY_DOCS: CategoryDoc[] = [
                 'scarves & mufflers': ['cotton scarves', 'wool mufflers', 'printed scarves'],
                 jewelry: ['chains', 'bracelets', 'rings', 'pendants'],
             },
-            'sports & active wear': {
+            'sports-fitness': {
                 'gym wear': ['tank tops', 'gym t-shirts', 'gym shorts', 'compression wear', 'stringers'],
                 'track pants & joggers': ['slim fit track pants', 'joggers', 'training pants', 'running tights'],
                 'sports t-shirts': ['polyester t-shirts', 'dri-fit t-shirts', 'performance tees', 'sleeveless sports tees'],
                 'jackets & hoodies': ['track jackets', 'zip hoodies', 'sweatshirts', 'windcheaters'],
                 'sports shoes': ['running shoes', 'walking shoes', 'training shoes', 'gym shoes'],
             },
-            grooming: {
+            'mens-care': {
                 shaving: ['razors', 'shaving foam & gel', 'aftershave', 'electric shavers'],
                 'beard care': ['beard oil', 'beard balm', 'beard wash', 'combs & brushes',
-                'beard-grooming-kits'],
+                    'beard-grooming-kits'],
                 'trimmers & grooming tools': ['beard trimmers', 'hair clippers', 'nose & ear trimmers', 'multi-grooming trimmers'],
                 skincare: ['face wash', 'moisturizers', 'sunscreen', 'face scrubs', 'after-shave balm'],
                 fragrances: ['perfumes', 'deodorants', 'body sprays', 'attar'],
@@ -245,7 +244,7 @@ export const CATEGORY_DOCS: CategoryDoc[] = [
                 lighting: ['led bulbs', 'tube lights', 'table lamps', 'ceiling lights', 'emergency lights'],
                 'tools & hardware': ['hand tools', 'power tools', 'measuring tools', 'locks & latches'],
             },
-            'sports & fitness': {
+            'sports-fitness': {
                 'strength training': ['adjustable dumbbells', 'fixed dumbbells', 'barbells & plates', 'kettlebells', 'weight benches', 'resistance bands'],
                 'cardio equipment': ['treadmills', 'exercise bikes', 'ellipticals', 'rowing machines', 'skipping ropes'],
                 'yoga & fitness accessories': ['yoga mats', 'foam rollers', 'yoga blocks', 'ab wheels', 'gym gloves'],
@@ -256,23 +255,166 @@ export const CATEGORY_DOCS: CategoryDoc[] = [
                 'outdoor & adventure': ['camping tents', 'sleeping bags', 'hiking backpacks', 'bicycles', 'bicycle helmets', 'swimming goggles'],
                 'sports nutrition': ['protein powders', 'mass gainers', 'creatine', 'pre-workout', 'energy bars', 'vitamins & supplements'],
             },
-            'hair care': {
-                'shampoo & conditioner': ['shampoo', 'conditioner', '2-in-1 shampoo', 'dry shampoo', 'anti-dandruff shampoo'],
-                'hair oils & serums': ['coconut oil', 'argan oil', 'hair serum', 'hair tonic', 'amla oil'],
-                'hair treatments': ['hair masks', 'keratin treatments', 'hair color', 'scalp treatments'],
-                'styling tools': ['hair dryers', 'hair straighteners', 'curling irons', 'hair brushes & combs'],
-                'styling products': ['hair gel', 'hair wax', 'hair spray', 'hair mousse'],
+            stationary: {
+                'writing instruments': [
+                    'ballpoint pens',
+                    'gel pens',
+                    'fountain pens',
+                    'pencils',
+                    'mechanical pencils',
+                    'markers',
+                    'highlighters',
+                    'brush pens',
+                ],
+                'paper & notebooks': [
+                    'notebooks',
+                    'diaries & journals',
+                    'writing pads',
+                    'sticky notes',
+                    'loose papers',
+                    'graph papers',
+                    'drawing papers',
+                ],
+                'office supplies': [
+                    'staplers & staples',
+                    'paper clips',
+                    'binder clips',
+                    'rubber bands',
+                    'scissors',
+                    'paper cutters',
+                    'tape & dispensers',
+                    'punch machines',
+                ],
+                'school supplies': [
+                    'school bags',
+                    'pencil cases',
+                    'geometry boxes',
+                    'erasers',
+                    'sharpeners',
+                    'rulers',
+                    'color pencils',
+                    'crayons',
+                ],
+                'art & craft supplies': [
+                    'sketchbooks',
+                    'drawing pencils',
+                    'watercolor paints',
+                    'acrylic paints',
+                    'paint brushes',
+                    'canvas boards',
+                    'craft papers',
+                    'glue & adhesives',
+                ],
+                'filing & organization': [
+                    'file folders',
+                    'ring binders',
+                    'document holders',
+                    'clipboards',
+                    'paper organizers',
+                    'desk organizers',
+                ],
+                'office machines': [
+                    'calculators',
+                    'laminating machines',
+                    'paper shredders',
+                    'label makers',
+                ],
+                'desk accessories': [
+                    'pen holders',
+                    'desk mats',
+                    'bookends',
+                    'calendar stands',
+                    'letter trays',
+                ],
+            },
+            'printing-packaging': {
+                'printing paper & materials': [
+                    'a4 paper',
+                    'a3 paper',
+                    'art paper',
+                    'glossy paper',
+                    'matte paper',
+                    'sticker paper',
+                    'photo paper',
+                    'cardstock',
+                ],
+                'printing supplies': [
+                    'printer ink',
+                    'toner cartridges',
+                    'printing ribbons',
+                    'printing plates',
+                    'sublimation paper',
+                    'heat transfer paper',
+                ],
+                'business printing': [
+                    'business cards',
+                    'flyers',
+                    'brochures',
+                    'posters',
+                    'letterheads',
+                    'envelopes',
+                    'catalogs',
+                    'booklets',
+                ],
+                'labels & stickers': [
+                    'product labels',
+                    'barcode labels',
+                    'shipping labels',
+                    'custom stickers',
+                    'roll labels',
+                    'transparent stickers',
+                ],
+                'boxes & cartons': [
+                    'corrugated boxes',
+                    'shipping boxes',
+                    'product boxes',
+                    'gift boxes',
+                    'food packaging boxes',
+                    'mailer boxes',
+                ],
+                'bags & pouches': [
+                    'paper bags',
+                    'poly bags',
+                    'ziplock bags',
+                    'stand-up pouches',
+                    'shopping bags',
+                    'courier bags',
+                ],
+                'protective packaging': [
+                    'bubble wrap',
+                    'foam sheets',
+                    'stretch films',
+                    'packing tapes',
+                    'packing peanuts',
+                    'air cushion packaging',
+                ],
+                'food & beverage packaging': [
+                    'food containers',
+                    'paper cups',
+                    'plastic cups',
+                    'paper plates',
+                    'takeaway boxes',
+                    'aluminium foil containers',
+                ],
+                'packaging accessories': [
+                    'gift wrapping paper',
+                    'ribbons & bows',
+                    'packing strings',
+                    'sealing stickers',
+                    'product tags',
+                    'hang tags',
+                ],
             },
         },
     },
 ];
 
-// ───────── Menu / navigation-er jonno top-level section ─────────
+
 export interface CategorySection {
     key: string;
     label: string;
     demography: CategoryDemography;
-    
+
     categories?: string[];
 }
 
@@ -283,11 +425,13 @@ export const CATEGORY_SECTIONS: CategorySection[] = [
     { key: 'grocery', label: 'Grocery', demography: 'general', categories: ['grocery'] },
     { key: 'electronics', label: 'Electronics', demography: 'general', categories: ['electronics'] },
     { key: 'household', label: 'Household', demography: 'general', categories: ['household'] },
-    { key: 'sports', label: 'Sports & Fitness', demography: 'mens', categories: ['sports & fitness'] },
+    { key: 'sports', label: 'Sports & Fitness', demography: 'mens', categories: ['sports-fitness'] },
     { key: 'hair-care', label: 'Hair Care', demography: 'womens', categories: ['hair-care'] },
+    { key: 'stationary', label: 'Stationary', demography: 'general', categories: ['stationary'] },
+    { key: 'printing-packaging', label: 'printing & packaging', demography: 'general', categories: ['printing-packaging'] },
 ];
 
-// ───────── Helpers (kono framework lage na) ─────────
+
 export const slugify = (s: string) =>
     s
         .toLowerCase()

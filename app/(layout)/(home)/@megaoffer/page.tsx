@@ -1,4 +1,3 @@
-
 'use client';
 
 import React, { useState, useEffect } from 'react';
@@ -53,7 +52,7 @@ export const MegaOffers: React.FC<MegaOffersProps> = ({
     const [deadline, setDeadline] = useState<Date | null>(
         endsAt ?? null
     );
-
+ 
     useEffect(() => {
         if (endsAt) {
             setDeadline(endsAt);
@@ -69,8 +68,7 @@ export const MegaOffers: React.FC<MegaOffersProps> = ({
     return (
         <section
             id="mega-offers-section"
-            className="py-14 sm:py-20 bg-zinc-50 border-b border-zinc-200"
-        >
+            className="py-14 sm:py-20 bg-zinc-50 border-b border-zinc-200">
             <div className="w-[94%] sm:w-[92%] mx-auto">
                 <div className="bg-zinc-900 text-white p-6 sm:p-8 lg:p-10 mb-8 sm:mb-12 relative overflow-hidden flex flex-col md:flex-row md:items-center justify-between gap-6 shadow-sm">
 
