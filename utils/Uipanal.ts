@@ -1,10 +1,7 @@
-// Drawer / modal open-close state (cart, saved, search, sign-in, checkout).
-// Eta "shared singleton": file-ta duibar import hoye gele, ba purono event-based
-// version-er sathe mishe gele-o shobai ek-i state dekhe. Tai Navbar theke open korle
-// drawer-o khulbe.
+
 export type UiPanel = 'cart' | 'wishlist' | 'search' | 'signin' | 'checkout';
 
-const EVENT = 'bait:panel'; // purono event-based code-er sathe compatible
+const EVENT = 'bait:panel';
 
 type Store = { state: Record<UiPanel, boolean>; listeners: Set<() => void>; bound: boolean };
 const KEY = '__bait_ui_panels__';
@@ -26,7 +23,7 @@ const apply = (name: UiPanel, open: boolean): boolean => {
     return true;
 };
 
-// Je kono jaygay theke window event ashle (purono setPanel) state update hobe
+ 
 if (typeof window !== 'undefined' && !store.bound) {
     store.bound = true;
     window.addEventListener(EVENT, (e: Event) => {
@@ -52,6 +49,6 @@ export const subscribePanels = (cb: () => void) => {
     };
 };
 
-// purono API (kono jaygay use thakle bhenge na jay)
+ 
 export const subscribePanel = (name: UiPanel, cb: (open: boolean) => void) =>
     subscribePanels(() => cb(store.state[name]));
