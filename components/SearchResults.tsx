@@ -27,7 +27,7 @@ const SearchResultsInner: React.FC = () => {
     const chips: { key: DepartmentType; label: string }[] = [{ key: 'all', label: 'All' }, ...DEPARTMENTS.map((d) => ({ key: d.key as DepartmentType, label: d.label }))];
 
     return (
-        <section className="min-h-screen pt-40 lg:pt-44 pb-20 bg-white">
+        <section className="min-h-screen lg:pt-36 pt-28 pb-16 bg-white">
             <div className="w-[94%] sm:w-[92%] mx-auto">
                 
 

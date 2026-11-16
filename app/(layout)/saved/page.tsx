@@ -36,7 +36,7 @@ export const SavedProducts: React.FC = () => {
     };
 
     return (
-        <section className="min-h-screen pt-40 lg:pt-44 pb-16 bg-white">
+        <section className="min-h-screen lg:pt-36 pt-28 pb-16 bg-white">
             <div className="w-[94%] sm:w-[92%] mx-auto">
                 {/* Back */}
                 <div className="mb-6">

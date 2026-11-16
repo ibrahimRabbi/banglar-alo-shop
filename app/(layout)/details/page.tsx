@@ -201,7 +201,7 @@ const ProductDetailContent: React.FC = () => {
 
     return (
         <motion.section
-            className="min-h-screen pt-40 sm:pt-28 md:pt-40 pb-16"
+            className="min-h-screen lg:pt-36 pt-28 pb-16"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.5 }}
@@ -217,7 +217,7 @@ const ProductDetailContent: React.FC = () => {
                         <span>Back to Storefront</span>
                     </button>
 
-                    <div className="text-[10px] uppercase tracking-widest text-zinc-400 font-light flex items-center gap-1.5">
+                    <div className="text-[10px] hidden lg:block uppercase tracking-widest text-zinc-400 font-light flex items-center gap-1.5">
                         <span>Category:</span>
                         <span className="font-normal text-zinc-800">{categoryLabel}</span>
                         {product.subCategory && (

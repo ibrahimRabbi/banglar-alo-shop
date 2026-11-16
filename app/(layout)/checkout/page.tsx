@@ -68,7 +68,7 @@ export default function CheckoutPage() {
     const cartEmpty = ready && items.length === 0 && !orderPlaced;
 
     return (
-        <motion.section className="min-h-screen lg:pt-40 pb-20 bg-white" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.6 }}>
+        <motion.section className="min-h-screen lg:pt-36 pt-28 pb-16 bg-white" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.6 }}>
             <div className="w-[92%] sm:w-[88%] md:w-[85%] lg:w-[80%] mx-auto">
                 <motion.div className="mb-4" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
                     <div className="flex items-center gap-3 mb-3">

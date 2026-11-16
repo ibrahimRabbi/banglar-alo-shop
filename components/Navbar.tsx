@@ -75,27 +75,12 @@ const NavbarInner: React.FC = () => {
 
             <button onClick={onGoHome} className="group text-left focus:outline-none cursor-pointer" aria-label="BAIT Home">
               <h1 className="text-lg sm:text-2xl font-light tracking-[0.28em] uppercase select-none whitespace-nowrap text-zinc-900">
-                B A I T
+                BANGLAR ALO SHOP
               </h1>
             </button>
           </div>
 
-          {/* Search trigger */}
-          <div className="flex-1 max-w-xl hidden md:block">
-            <div
-              onClick={onOpenSearch}
-              className="w-full flex items-center border border-zinc-300 hover:border-zinc-900 bg-zinc-50/60 px-3.5 py-2 cursor-pointer transition-colors group"
-            >
-              <span className="text-zinc-400 group-hover:text-zinc-600 text-xs font-light tracking-wide mr-2 uppercase">
-                {selectedLabel}
-              </span>
-              <span className="text-zinc-300 mr-2">|</span>
-              <span className="text-zinc-400 flex-1 text-xs font-light">
-                Search clothing, grocery, electronics, care products...
-              </span>
-              <Search className="w-4 h-4 text-zinc-500 group-hover:text-zinc-900" />
-            </div>
-          </div>
+          
 
           {/* Right icons */}
           <div className="flex items-center gap-3.5 sm:gap-6">
@@ -144,6 +129,23 @@ const NavbarInner: React.FC = () => {
                   </button>
                 </div>
               )}
+            </div>
+
+            {/* Search trigger */}
+            <div className="flex-1 max-w-xl hidden md:block">
+              <div
+                onClick={onOpenSearch}
+                // className="w-full flex items-center border border-zinc-300 hover:border-zinc-900 bg-zinc-50/60 px-3.5 py-2 cursor-pointer transition-colors group"
+              >
+                {/* <span className="text-zinc-400 group-hover:text-zinc-600 text-xs font-light tracking-wide mr-2 uppercase">
+                  {selectedLabel}
+                </span> */}
+                {/* <span className="text-zinc-300 mr-2">|</span>
+                <span className="text-zinc-400 flex-1 text-xs font-light">
+                  Search clothing, grocery, electronics, care products...
+                </span> */}
+                <Search className="w-5 h-5 cursor-pointer text-zinc-700 group-hover:text-zinc-900" />
+              </div>
             </div>
 
             {/* Wishlist */}
