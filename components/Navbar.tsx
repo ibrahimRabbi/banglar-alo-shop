@@ -74,8 +74,8 @@ const NavbarInner: React.FC = () => {
             </button>
 
             <button onClick={onGoHome} className="group text-left focus:outline-none cursor-pointer" aria-label="BAIT Home">
-              <h1 className="text-lg sm:text-2xl font-light tracking-[0.28em] uppercase select-none whitespace-nowrap text-zinc-900">
-                BANGLAR ALO SHOP
+              <h1 className="text-lg sm:text-2xl font-medium tracking-[0.28em] uppercase select-none whitespace-nowrap text-green-700">
+                BANGLAR ALO <span className='text-red-600'>SHOP</span> 
               </h1>
             </button>
           </div>

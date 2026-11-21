@@ -118,8 +118,8 @@ export const Footer: React.FC = () => {
               onClick={onGoHome}
               className="text-left cursor-pointer"
             >
-              <h2 className="text-xl font-light tracking-[0.35em] uppercase text-white">
-                BANGLAR ALO SHOP
+              <h2 className="text-lg sm:text-2xl font-medium tracking-[0.28em] uppercase select-none whitespace-nowrap text-green-700">
+                BANGLAR ALO <span className='text-red-600'>SHOP</span>
               </h2>
             </button>
 

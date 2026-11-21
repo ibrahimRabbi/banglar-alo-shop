@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "BAIT",
-  description: "BAIT Online Store",
+  title: "Banglar Alo Shop",
+  description: "bangladeshi frist all in one esential online store",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
