@@ -13,6 +13,7 @@ export const productApi = baseApi.injectEndpoints({
                 }
             }
         }),
+
         searchProduct: builder.query({
             query: (queryObject) => {
                 return {
@@ -31,10 +32,20 @@ export const productApi = baseApi.injectEndpoints({
                 }
             }
         }),
+
         getFeaturesProduct: builder.query({
             query: (id) => {
                 return {
                     url: `/product/features-product`,
+                    method: 'GET'
+                }
+            }
+        }),
+
+        megaOffer: builder.query({
+            query: (id) => {
+                return {
+                    url: `/product/mega-offer`,
                     method: 'GET'
                 }
             }
@@ -44,4 +55,4 @@ export const productApi = baseApi.injectEndpoints({
     overrideExisting: true,
 })
 
-export const { useGetAllProductQuery,useGetSingleProductQuery, useSearchProductQuery, useGetFeaturesProductQuery } = productApi
+export const { useGetAllProductQuery,useGetSingleProductQuery, useSearchProductQuery, useGetFeaturesProductQuery, useMegaOfferQuery } = productApi

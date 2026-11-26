@@ -63,6 +63,18 @@ export interface Product {
     updatedAt: string;
 }
 
+export interface ProductCardData {
+    _id: string;
+    title: string;
+    price: number;
+    previous_price?: number;
+    coverImage: string;
+    category: string;
+    rating?: number;
+    reviewsCount?: number;
+    badge?: string;
+}
+
 export interface CartItem {
     productId: string;
     slug?: string; // cart theke product page-e jawar jonno

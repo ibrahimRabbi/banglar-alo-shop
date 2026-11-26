@@ -2,35 +2,99 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import Image from 'next/image';
+import { useRouter } from 'next/navigation';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
-import { HERO_SLIDES } from '@/data/storeContent';
-import { useSetDepartment } from '@/utils/Useshop';
+import { useGetAllBannersQuery } from '@/redux/features/banner/bannerApi';
 
-const slides = HERO_SLIDES;
+ 
+
 const autoPlayMs = 6500;
 
 export const HeroCarousel: React.FC = () => {
-    const onShop = useSetDepartment();
+    const router = useRouter();
 
-    const onViewDeals = () =>
-        document.getElementById('mega-offers-section')?.scrollIntoView({
-            behavior: 'smooth',
-        });
+    const { data, isLoading, isError } = useGetAllBannersQuery({})  
+    const banners = data?.data ?? [];
+     
 
     const [current, setCurrent] = useState(0);
 
+    // Reset slider when API data changes
     useEffect(() => {
-        if (slides.length < 2) return;
+        setCurrent(0);
+    }, [banners.length]);
+
+    // Auto Play
+    useEffect(() => {
+        if (banners.length < 2) return;
 
         const timer = setInterval(() => {
-            setCurrent((p) => (p + 1) % slides.length);
+            setCurrent((prev) => (prev + 1) % banners.length);
         }, autoPlayMs);
 
         return () => clearInterval(timer);
-    }, []);
+    }, [banners.length]);
 
-    const slide = slides[current];
+    // Navigate to banner link
+    const handleNavigate = (navigate: string) => {
+        if (!navigate) return;
+
+        try {
+            const target = new URL(navigate, window.location.origin);
+
+            if (target.origin === window.location.origin) {
+                router.push(
+                    `${target.pathname}${target.search}${target.hash}`
+                );
+            } else {
+                window.location.assign(target.toString());
+            }
+        } catch {
+            console.error('Invalid banner navigation URL:', navigate);
+        }
+    };
+
+    // View Deals
+    const onViewDeals = () => {
+        document.getElementById('mega-offers-section')?.scrollIntoView({
+            behavior: 'smooth',
+        });
+    };
+
+    // Previous Slide
+    const handlePrevious = () => {
+        setCurrent((prev) =>
+            prev === 0 ? banners.length - 1 : prev - 1
+        );
+    };
+
+    // Next Slide
+    const handleNext = () => {
+        setCurrent((prev) => (prev + 1) % banners.length);
+    };
+
+    // Loading State
+    if (isLoading) {
+        return (
+            <section className="
+                relative w-full
+                h-[78vh] min-h-[540px]
+                sm:h-[84vh] sm:min-h-[600px]
+                lg:h-[88vh] lg:min-h-[650px]
+                bg-zinc-900 animate-pulse
+                mt-[72px] sm:mt-[80px] lg:mt-[116px]
+            " />
+        );
+    }
+
+    // Error / Empty State
+    if (isError || banners.length === 0) {
+        return null;
+    }
+
+    const slide = banners[current];
 
     if (!slide) return null;
 
@@ -47,21 +111,28 @@ export const HeroCarousel: React.FC = () => {
             {/* Background Slider */}
             <AnimatePresence mode="wait">
                 <motion.div
-                    key={slide.id}
+                    key={slide._id}
                     initial={{ opacity: 0, scale: 1.04 }}
                     animate={{ opacity: 1, scale: 1 }}
                     exit={{ opacity: 0 }}
                     transition={{ duration: 0.7, ease: 'easeOut' }}
                     className="absolute inset-0"
                 >
-                    <img
+                    <Image
                         src={slide.image}
                         alt={slide.title}
-                        className="w-full h-full object-cover object-center"
-                        referrerPolicy="no-referrer"
+                        fill
+                        preload={current === 0}
+                        fetchPriority={current === 0 ? 'high' : 'auto'}
+                        sizes="100vw"
+                        className="object-cover object-center"
                     />
-
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/45 to-black/30" />
+                    {/* Overlay */}
+                    <div className="
+                        absolute inset-0
+                        bg-gradient-to-t
+                        from-black/90 via-black/45 to-black/30
+                    " />
                 </motion.div>
             </AnimatePresence>
 
@@ -76,9 +147,9 @@ export const HeroCarousel: React.FC = () => {
 
                 <div className="max-w-2xl">
 
-                    {/* Subtitle */}
+                    {/* Headline */}
                     <motion.div
-                        key={`sub-${slide.id}`}
+                        key={`sub-${slide._id}`}
                         initial={{ opacity: 0, y: 15 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.5, delay: 0.1 }}
@@ -91,12 +162,12 @@ export const HeroCarousel: React.FC = () => {
                             mb-2.5 border border-white/20
                         "
                     >
-                        {slide.subtitle}
+                        {slide.headline}
                     </motion.div>
 
                     {/* Title */}
                     <motion.h2
-                        key={`title-${slide.id}`}
+                        key={`title-${slide._id}`}
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.6, delay: 0.2 }}
@@ -110,9 +181,9 @@ export const HeroCarousel: React.FC = () => {
                         {slide.title}
                     </motion.h2>
 
-                    {/* Tagline */}
+                    {/* Description */}
                     <motion.p
-                        key={`tag-${slide.id}`}
+                        key={`desc-${slide._id}`}
                         initial={{ opacity: 0, y: 15 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.5, delay: 0.3 }}
@@ -123,12 +194,12 @@ export const HeroCarousel: React.FC = () => {
                             hidden sm:block
                         "
                     >
-                        {slide.tagline}
+                        {slide.discription}
                     </motion.p>
 
                     {/* CTA Buttons */}
                     <motion.div
-                        key={`btn-${slide.id}`}
+                        key={`btn-${slide._id}`}
                         initial={{ opacity: 0, y: 15 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.5, delay: 0.4 }}
@@ -139,7 +210,7 @@ export const HeroCarousel: React.FC = () => {
                         "
                     >
                         <button
-                            onClick={() => onShop(slide.linkDepartment)}
+                            onClick={() => handleNavigate(slide.navigate)}
                             className="
                                 bg-white text-zinc-950
                                 hover:bg-zinc-100
@@ -151,7 +222,7 @@ export const HeroCarousel: React.FC = () => {
                                 active:scale-95 cursor-pointer shadow-md
                             "
                         >
-                            {slide.cta}
+                            Explore Now
                         </button>
 
                         <button
@@ -173,66 +244,62 @@ export const HeroCarousel: React.FC = () => {
                 </div>
 
                 {/* Slider Controls */}
-                <div className="
-                    relative sm:absolute
-                    right-0 bottom-auto sm:bottom-20
-                    mt-7 sm:mt-0
-                    self-end
-                    flex items-center gap-3
-                ">
+                {banners.length > 1 && (
+                    <div className="
+                        relative sm:absolute
+                        right-0 bottom-auto sm:bottom-20
+                        mt-7 sm:mt-0
+                        self-end
+                        flex items-center gap-3
+                    ">
 
-                    {/* Previous */}
-                    <button
-                        onClick={() =>
-                            setCurrent((p) =>
-                                p === 0 ? slides.length - 1 : p - 1
-                            )
-                        }
-                        className="
-                            w-9 h-9 sm:w-10 sm:h-10
-                            border border-white/30 hover:border-white
-                            text-white flex items-center justify-center
-                            transition-colors backdrop-blur-xs cursor-pointer
-                        "
-                        aria-label="Previous slide"
-                    >
-                        <ChevronLeft className="w-4 h-4" />
-                    </button>
+                        {/* Previous */}
+                        <button
+                            onClick={handlePrevious}
+                            className="
+                                w-9 h-9 sm:w-10 sm:h-10
+                                border border-white/30 hover:border-white
+                                text-white flex items-center justify-center
+                                transition-colors backdrop-blur-xs cursor-pointer
+                            "
+                            aria-label="Previous slide"
+                        >
+                            <ChevronLeft className="w-4 h-4" />
+                        </button>
 
-                    {/* Pagination */}
-                    <div className="flex items-center gap-2 px-2">
-                        {slides.map((s, idx) => (
-                            <button
-                                key={s.id}
-                                onClick={() => setCurrent(idx)}
-                                className={`
-                                    h-1 transition-all duration-300
-                                    ${current === idx
-                                        ? 'w-8 bg-white'
-                                        : 'w-3 bg-white/40 hover:bg-white/70'
-                                    }
-                                `}
-                                aria-label={`Go to slide ${idx + 1}`}
-                            />
-                        ))}
+                        {/* Pagination */}
+                        <div className="flex items-center gap-2 px-2">
+                            {banners.map((banner:any, idx:any) => (
+                                <button
+                                    key={banner._id}
+                                    onClick={() => setCurrent(idx)}
+                                    className={`
+                                        h-1 transition-all duration-300
+                                        ${current === idx
+                                            ? 'w-8 bg-white'
+                                            : 'w-3 bg-white/40 hover:bg-white/70'
+                                        }
+                                    `}
+                                    aria-label={`Go to slide ${idx + 1}`}
+                                />
+                            ))}
+                        </div>
+
+                        {/* Next */}
+                        <button
+                            onClick={handleNext}
+                            className="
+                                w-9 h-9 sm:w-10 sm:h-10
+                                border border-white/30 hover:border-white
+                                text-white flex items-center justify-center
+                                transition-colors backdrop-blur-xs cursor-pointer
+                            "
+                            aria-label="Next slide"
+                        >
+                            <ChevronRight className="w-4 h-4" />
+                        </button>
                     </div>
-
-                    {/* Next */}
-                    <button
-                        onClick={() =>
-                            setCurrent((p) => (p + 1) % slides.length)
-                        }
-                        className="
-                            w-9 h-9 sm:w-10 sm:h-10
-                            border border-white/30 hover:border-white
-                            text-white flex items-center justify-center
-                            transition-colors backdrop-blur-xs cursor-pointer
-                        "
-                        aria-label="Next slide"
-                    >
-                        <ChevronRight className="w-4 h-4" />
-                    </button>
-                </div>
+                )}
 
             </div>
         </section>

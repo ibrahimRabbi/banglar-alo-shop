@@ -621,9 +621,6 @@ export const PRODUCTS: Product[] = [
     createdAt: NOW,
     updatedAt: NOW,
   },
-
-
-
   // =========================
   // STATIONERY
   // =========================
