@@ -5,7 +5,6 @@ import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { Check, ChevronLeft, ChevronRight } from 'lucide-react';
 import { getCategoryDoc, type CategoryDemography } from '@/data/categories';
-import { PRODUCTS } from '@/data/products';
 import { DEMOGRAPHY_LABEL, PRODUCTS_ROUTE, productsHref } from '@/data/storeContent';
 
 interface CategorySidebarProps {
@@ -14,28 +13,6 @@ interface CategorySidebarProps {
 }
 
 const DEMOGRAPHY_ORDER: CategoryDemography[] = ['womens', 'mens', 'kids', 'general'];
-
-interface CountFilter {
-    demography?: string;
-    category?: string;
-    subCategory?: string;
-    type?: string;
-}
-
-/** Live product count for a taxonomy node */
-const countProducts = (f: CountFilter) =>
-    PRODUCTS.filter(
-        (p) =>
-            p.isActive !== false &&
-            (!f.demography || p.demography === f.demography) &&
-            (!f.category || p.category === f.category) &&
-            (!f.subCategory || p.subCategory === f.subCategory) &&
-            (!f.type || p.type === f.type)
-    ).length;
-
-const Count: React.FC<{ n: number }> = ({ n }) => (
-    <span className={`text-[10px] tabular-nums ${n === 0 ? 'text-zinc-300' : 'text-zinc-400'}`}>{n}</span>
-);
 
 /**
  * Drill-down navigation driven by the URL:
@@ -81,8 +58,8 @@ export const CategorySidebar: React.FC<CategorySidebarProps> = ({ onNavigate }) 
                             href={productsHref({ demography: d })}
                             onClick={onNavigate}
                             className={`text-center py-2 px-2 text-[10px] uppercase tracking-[0.15em] border transition-colors ${active
-                                    ? 'bg-zinc-900 text-white border-zinc-900'
-                                    : 'bg-white text-zinc-600 border-zinc-200 hover:border-zinc-900 hover:text-zinc-900'
+                                ? 'bg-zinc-900 text-white border-zinc-900'
+                                : 'bg-white text-zinc-600 border-zinc-200 hover:border-zinc-900 hover:text-zinc-900'
                                 }`}
                         >
                             {DEMOGRAPHY_LABEL[d]}
@@ -107,10 +84,7 @@ export const CategorySidebar: React.FC<CategorySidebarProps> = ({ onNavigate }) 
                                 className={`${row} py-2.5 text-xs uppercase tracking-[0.12em] font-light text-zinc-700 hover:text-zinc-950`}
                             >
                                 <span>{category}</span>
-                                <span className="flex items-center gap-2">
-                                    <Count n={countProducts({ demography: qDemography, category })} />
-                                    <ChevronRight className="w-3 h-3 text-zinc-300" />
-                                </span>
+                                <ChevronRight className="w-3 h-3 text-zinc-300" />
                             </Link>
                         </li>
                     ))}
@@ -140,7 +114,6 @@ export const CategorySidebar: React.FC<CategorySidebarProps> = ({ onNavigate }) 
                                     }`}
                             >
                                 <span className="capitalize">All {qCategory}</span>
-                                <Count n={countProducts({ demography: qDemography, category: qCategory })} />
                             </Link>
                         </li>
 
@@ -155,7 +128,6 @@ export const CategorySidebar: React.FC<CategorySidebarProps> = ({ onNavigate }) 
                                             }`}
                                     >
                                         <span>{sub}</span>
-                                        <Count n={countProducts({ demography: qDemography, category: qCategory, subCategory: sub })} />
                                     </Link>
 
                                     {/* types of the selected sub-category */}
@@ -183,14 +155,6 @@ export const CategorySidebar: React.FC<CategorySidebarProps> = ({ onNavigate }) 
                                                                 {on && <Check className="w-2.5 h-2.5 text-white" />}
                                                             </span>
                                                             <span className="flex-1">{t}</span>
-                                                            <Count
-                                                                n={countProducts({
-                                                                    demography: qDemography,
-                                                                    category: qCategory,
-                                                                    subCategory: sub,
-                                                                    type: t,
-                                                                })}
-                                                            />
                                                         </Link>
                                                     </li>
                                                 );

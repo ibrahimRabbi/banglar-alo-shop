@@ -860,10 +860,15 @@ const ProductDetailContent: React.FC = () => {
             {/* Recommendations */}
 
             <div className="mt-16 sm:mt-24 border-t border-zinc-100">
-                <AlsoLikeProducts
-                    currentProductId={product._id}
-                    category={product.category}
-                />
+                {/* Recommendations */}
+                <div className="mt-16 sm:mt-24 border-t border-zinc-100">
+                    <AlsoLikeProducts
+                        currentProductId={product._id}
+                        category={product.category}
+                        demography={product.demography ?? 'general'}
+                        limit={12}
+                    />
+                </div>
             </div>
 
             {/* Size Guide Modal */}

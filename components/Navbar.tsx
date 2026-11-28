@@ -1,57 +1,95 @@
 'use client';
 import React, { Suspense, useState } from 'react';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
-import {Search, Heart, User, ChevronDown, ChevronRight, X, Sparkles, Store, ArrowUpRight } from 'lucide-react';
+import { usePathname, useSearchParams } from 'next/navigation';
+import { Search, Heart, User, ChevronDown, ChevronRight, X, Sparkles, Store, ArrowUpRight } from 'lucide-react';
 import { BsHandbag } from 'react-icons/bs';
 import { HiOutlineBars3BottomLeft } from 'react-icons/hi2';
-import { DEPARTMENTS } from '@/data/storeContent';
-import { useAuth, useCart, useDepartment, useGoHome, useSetDepartment, useWishlist } from '@/utils/Useshop';
+import { DEPARTMENTS, PRODUCTS_ROUTE } from '@/data/storeContent';
+import { useAuth, useCart, useGoHome, useWishlist } from '@/utils/Useshop';
 import { logoutUser } from '@/utils/auth';
 import { openPanel } from '@/utils/Uipanal';
+
+/* ═════════════ MENU DATA (from DEPARTMENTS) ═════════════
+   DEPARTMENTS is built from CATEGORY_SECTIONS (+ meta), so every section is a menu item:
+     Women's      → /products?demography=womens
+     Grocery      → /products?demography=general&category=grocery
+     Sports       → /products?demography=mens&category=sports-fitness
+*/
+
+interface NavItem {
+  key: string;
+  label: string;
+  demography: string;
+  category?: string;
+  count?: number;
+}
+
+const NAV_ITEMS: NavItem[] = DEPARTMENTS.map((d) => ({
+  key: d.key,
+  label: d.label,
+  demography: d.demography,
+  category: d.categories?.[0], // each department here has a single category
+  count: (d as { count?: number }).count, // shown only if your DEPARTMENT_META has a count
+}));
+
+const itemHref = (item: NavItem) => {
+  const p = new URLSearchParams({ demography: item.demography });
+  if (item.category) p.set('category', item.category);
+  return `${PRODUCTS_ROUTE}?${p.toString()}`;
+};
 
 const scrollToDeals = () =>
   document.getElementById('mega-offers-section')?.scrollIntoView({ behavior: 'smooth' });
 
-
-
-
-
-
-
+/* ═════════════ NAVBAR ═════════════ */
 
 const NavbarInner: React.FC = () => {
-
-  const selectedDepartment = useDepartment();
   const { count: cartCount } = useCart();
   const wishlistCount = useWishlist().length;
   const { email: userEmail, isLoggedIn } = useAuth();
   const onGoHome = useGoHome();
-  const onSelectDepartment = useSetDepartment();
   const onOpenCart = () => openPanel('cart');
-  const pathname = usePathname();
-  const onSavedPage = pathname === '/saved';
   const onOpenSearch = () => openPanel('search');
   const onOpenSignIn = () => openPanel('signin');
   const onLogout = logoutUser;
   const onViewDeals = scrollToDeals;
+
+  const pathname = usePathname();
+  const sp = useSearchParams();
+  const activeDemography = sp?.get('demography') ?? null;
+  const activeCategory = sp?.get('category') ?? null;
+  const onProductsPage = pathname === PRODUCTS_ROUTE;
+  const onSavedPage = pathname === '/saved';
+
   const announcement = 'MULTI-DEPARTMENT STOREFRONT · CASH ON DELIVERY & FREE SHIPPING OVER ৳ 3,000';
-  const quickLinkCount = 6;  
+
+  const navItems = NAV_ITEMS;
+
   const [mobileOpen, setMobileOpen] = useState(false);
   const [userDropdownOpen, setUserDropdownOpen] = useState(false);
   const [allDeptsOpen, setAllDeptsOpen] = useState(false);
 
-  const selectedLabel = selectedDepartment === 'all' ? 'All Departments'
-    : DEPARTMENTS.find((d) => d.key === selectedDepartment)?.label ?? selectedDepartment;
+  // An item is active when the URL matches its demography (and its category, if it has one).
+  // A plain "Men's" item is NOT active while a more specific section of the same demography
+  // (e.g. Sports → mens + sports-fitness) owns the current category.
+  const categoryClaimed = DEPARTMENTS.some(
+    (sec) => sec.demography === activeDemography && !!activeCategory && !!sec.categories?.includes(activeCategory)
+  );
+  const isActive = (item: NavItem) =>
+    onProductsPage &&
+    activeDemography === item.demography &&
+    (item.category ? activeCategory === item.category : !categoryClaimed);
 
-  const handleDeptSelect = (dept:any) => {
-    onSelectDepartment(dept);
+  const allActive = onProductsPage && !activeDemography && !activeCategory;
+
+  const closeMenus = () => {
     setMobileOpen(false);
     setAllDeptsOpen(false);
   };
 
   const linkClass = (active: boolean) =>
-    `px-3 py-1 hover:text-zinc-950 transition-colors cursor-pointer ${active ? 'text-zinc-950 font-medium underline underline-offset-4' : 'text-zinc-600'
+    `px-2 2xl:px-3 py-1 items-center whitespace-nowrap shrink-0 hover:text-zinc-950 transition-colors cursor-pointer ${active ? 'text-zinc-950 font-medium underline underline-offset-4' : 'text-zinc-600'
     }`;
 
   return (
@@ -75,12 +113,10 @@ const NavbarInner: React.FC = () => {
 
             <button onClick={onGoHome} className="group text-left focus:outline-none cursor-pointer" aria-label="BAIT Home">
               <h1 className="text-lg sm:text-2xl font-medium tracking-[0.28em] uppercase select-none whitespace-nowrap text-green-700">
-                BANGLAR ALO <span className='text-red-600'>SHOP</span> 
+                BANGLAR ALO <span className="text-red-600">SHOP</span>
               </h1>
             </button>
           </div>
-
-          
 
           {/* Right icons */}
           <div className="flex items-center gap-3.5 sm:gap-6">
@@ -133,17 +169,7 @@ const NavbarInner: React.FC = () => {
 
             {/* Search trigger */}
             <div className="flex-1 max-w-xl hidden md:block">
-              <div
-                onClick={onOpenSearch}
-                // className="w-full flex items-center border border-zinc-300 hover:border-zinc-900 bg-zinc-50/60 px-3.5 py-2 cursor-pointer transition-colors group"
-              >
-                {/* <span className="text-zinc-400 group-hover:text-zinc-600 text-xs font-light tracking-wide mr-2 uppercase">
-                  {selectedLabel}
-                </span> */}
-                {/* <span className="text-zinc-300 mr-2">|</span>
-                <span className="text-zinc-400 flex-1 text-xs font-light">
-                  Search clothing, grocery, electronics, care products...
-                </span> */}
+              <div onClick={onOpenSearch}>
                 <Search className="w-5 h-5 cursor-pointer text-zinc-700 group-hover:text-zinc-900" />
               </div>
             </div>
@@ -167,18 +193,17 @@ const NavbarInner: React.FC = () => {
                 </span>
               )}
             </button>
-           
           </div>
         </div>
 
         {/* Secondary department bar (desktop) */}
         <div className="hidden lg:block bg-zinc-100/80 border-t border-zinc-200 text-zinc-700">
           <div className="w-[94%] sm:w-[92%] mx-auto flex items-center justify-between h-9 text-[11px] uppercase tracking-wider font-light">
-            <div className="flex items-center gap-1">
+            <div className="flex items-center gap-1 min-w-0 flex-1 flex-nowrap">
               <div className="relative">
                 <button
                   onClick={() => setAllDeptsOpen((o) => !o)}
-                  className={`flex items-center gap-1.5 px-3 py-1.5 hover:bg-zinc-200 transition-colors cursor-pointer font-medium ${allDeptsOpen ? 'bg-zinc-200 text-zinc-950' : 'text-zinc-900'
+                  className={`flex items-center gap-1.5 px-3 py-1.5 whitespace-nowrap shrink-0 hover:bg-zinc-200 transition-colors cursor-pointer font-medium ${allDeptsOpen ? 'bg-zinc-200 text-zinc-950' : 'text-zinc-900'
                     }`}
                 >
                   <HiOutlineBars3BottomLeft size={16} />
@@ -188,46 +213,44 @@ const NavbarInner: React.FC = () => {
 
                 {allDeptsOpen && (
                   <div className="absolute top-full left-0 mt-0.5 w-60 bg-white border border-zinc-200 shadow-xl py-2 z-50">
-                    {DEPARTMENTS.map((dept) => (
-                      <button
-                        key={dept.key}
-                        onClick={() => handleDeptSelect(dept.key)}
-                        className={`w-full text-left px-4 py-2 text-xs uppercase tracking-wider font-light hover:bg-zinc-50 transition-colors flex items-center justify-between ${selectedDepartment === dept.key ? 'bg-zinc-100 text-zinc-950 font-normal' : 'text-zinc-600'
+                    {navItems.map((item) => (
+                      <Link
+                        key={item.key}
+                        href={itemHref(item)}
+                        onClick={closeMenus}
+                        className={`w-full text-left px-4 py-2 text-xs uppercase tracking-wider font-light hover:bg-zinc-50 transition-colors flex items-center justify-between ${isActive(item) ? 'bg-zinc-100 text-zinc-950 font-normal' : 'text-zinc-600'
                           }`}
                       >
-                        <span>{dept.label}</span>
-                        <span className="text-[10px] text-zinc-400 font-mono">({dept.count})</span>
-                      </button>
+                        <span>{item.label}</span>
+                        {item.count !== undefined && (
+                          <span className="text-[10px] text-zinc-400 font-mono">({item.count})</span>
+                        )}
+                      </Link>
                     ))}
                   </div>
                 )}
               </div>
 
-              <button onClick={() => handleDeptSelect('all')} className={linkClass(selectedDepartment === 'all')}>
-                All
-              </button>
+              <div className="flex items-center gap-1 min-w-0 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+                <Link href={PRODUCTS_ROUTE} onClick={closeMenus} className={`inline-flex ${linkClass(allActive)}`}>
+                  All
+                </Link>
 
-              {DEPARTMENTS.slice(0, quickLinkCount).map((dept) => (
-                <button
-                  key={dept.key}
-                  onClick={() => handleDeptSelect(dept)}
-                  className={linkClass(selectedDepartment === dept.key)}
-                >
-                  {dept.label}
-                </button>
-              ))}
-              {DEPARTMENTS.slice(quickLinkCount).map((dept) => (
-                <button
-                  key={dept.key}
-                  onClick={() => handleDeptSelect(dept.key)}
-                  className={`hidden xl:inline-flex ${linkClass(selectedDepartment === dept.key)}`}
-                >
-                  {dept.label}
-                </button>
-              ))}
+                {navItems.map((item, i) => (
+                  <Link
+                    key={item.key}
+                    href={itemHref(item)}
+                    onClick={closeMenus}
+                    className={`${i < 5 ? 'inline-flex' : 'hidden xl:inline-flex'
+                      } ${linkClass(isActive(item))}`}
+                  >
+                    {item.label}
+                  </Link>
+                ))}
+              </div>
             </div>
 
-            <button onClick={onViewDeals} className="flex items-center gap-1.5 text-zinc-900 font-medium hover:text-black py-1 px-2 cursor-pointer">
+            <button onClick={onViewDeals} className="flex items-center gap-1.5 whitespace-nowrap shrink-0 ml-2 text-zinc-900 font-medium hover:text-black py-1 px-2 cursor-pointer">
               <Sparkles className="w-3.5 h-3.5" />
               <span>Mega Deals</span>
             </button>
@@ -268,16 +291,21 @@ const NavbarInner: React.FC = () => {
               <ChevronRight className="w-3.5 h-3.5 text-zinc-400" />
             </button>
 
-            {DEPARTMENTS.map((dept) => (
-              <button
-                key={dept.key}
-                onClick={() => handleDeptSelect(dept.key)}
-                className={`w-full text-left py-3.5 text-xs uppercase tracking-[0.2em] font-light border-b border-zinc-100 transition-colors flex items-center justify-between ${selectedDepartment === dept.key ? 'text-zinc-950 font-medium' : 'text-zinc-600 hover:text-zinc-900'
+            {navItems.map((item) => (
+              <Link
+                key={item.key}
+                href={itemHref(item)}
+                onClick={closeMenus}
+                className={`w-full text-left py-3.5 text-xs uppercase tracking-[0.2em] font-light border-b border-zinc-100 transition-colors flex items-center justify-between ${isActive(item) ? 'text-zinc-950 font-medium' : 'text-zinc-600 hover:text-zinc-900'
                   }`}
               >
-                <span>{dept.label}</span>
-                <span className="text-[10px] text-zinc-400 font-mono">({dept.count})</span>
-              </button>
+                <span>{item.label}</span>
+                {item.count !== undefined ? (
+                  <span className="text-[10px] text-zinc-400 font-mono">({item.count})</span>
+                ) : (
+                  <ChevronRight className="w-3.5 h-3.5 text-zinc-400" />
+                )}
+              </Link>
             ))}
 
             <button

@@ -3,7 +3,6 @@ import React from 'react';
 import { useRouter } from 'next/navigation';
 import { X, Trash2, ArrowRight } from 'lucide-react';
 import { BsHandbag } from 'react-icons/bs';
-import { PRODUCTS } from '@/data/products';
 import type { CartItem } from '@/types';
 import { removeFromCart, updateCartQuantity } from '@/utils/Cartservice';
 import { useCart, useUiPanel, useViewProduct } from '@/utils/Useshop';
@@ -22,9 +21,9 @@ export const CartDrawer: React.FC = () => {
   const progressPercent = Math.min(100, (cartTotal / FREE_DELIVERY_THRESHOLD) * 100);
   const remainingForFree = Math.max(0, FREE_DELIVERY_THRESHOLD - cartTotal);
 
+  // The cart item carries its own slug (saved when it was added from the product page)
   const goToItem = (item: CartItem) => {
-    const slug = item.slug ?? PRODUCTS.find((p) => p._id === item.productId)?.slug;
-    if (slug) viewProduct({ slug });
+    if (item.slug) viewProduct({ slug: item.slug });
     setIsCartOpen(false);
   };
 
@@ -134,7 +133,6 @@ export const CartDrawer: React.FC = () => {
 
               <button
                 onClick={() => {
-                  console.log('Proceed to checkout');
                   router.push('/checkout');
                   setIsCartOpen(false);
                 }}

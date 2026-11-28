@@ -2,7 +2,7 @@
 export type Category = string;
 
 
-export type SectionKey = 'womens' | 'mens' | 'kids' | 'grocery' | 'electronics' | 'household' | 'sports' | 'hair-care' | 'stationary' | 'printing-packaging' ;
+export type SectionKey = 'womens' | 'mens' | 'kids' | 'grocery' | 'electronics' | 'household' | 'sports' | 'hair-care' | 'stationary' | 'printing-packaging' | 'general' ;
 
 export type DepartmentType = SectionKey | 'all';
 

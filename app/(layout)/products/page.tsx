@@ -5,13 +5,11 @@ import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { SlidersHorizontal, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
-import { PRODUCTS } from '@/data/products';
-import { DEMOGRAPHY_LABEL, PRODUCTS_ROUTE, productsHref } from '@/data/storeContent';
+import { PRODUCTS_ROUTE } from '@/data/storeContent';
 import ProductCard from '@/components/ProductCard';
 import CategorySidebar from '@/components/Categorysidebar';
-import type { ListingTag, Product } from '@/types';
-
-
+import { useGetAllProductQuery } from '@/redux/features/products/productApi';
+import type { Product } from '@/types';
 
 type SortKey = 'featured' | 'price-asc' | 'price-desc' | 'rating' | 'newest';
 
@@ -23,42 +21,27 @@ const SORT_OPTIONS: { value: SortKey; label: string }[] = [
     { value: 'rating', label: 'Top Rated' },
 ];
 
-interface Query {
-    demography: string | null;
-    category: string | null;
-    subCategory: string | null;
-    type: string | null;
-    filter: string | null;
-}
-
-// Reads from products.ts today. When you move to an API, only this function changes.
-const queryProducts = (q: Query, sort: SortKey): Product[] => {
-    const list = PRODUCTS.filter(
-        (p) =>
-            p.isActive !== false &&
-            (!q.demography || p.demography === q.demography) &&
-            (!q.category || p.category === q.category) &&
-            (!q.subCategory || p.subCategory === q.subCategory) &&
-            (!q.type || p.type === q.type) &&
-            (!q.filter || p.listing.includes(q.filter as ListingTag))
-    );
-
-    switch (sort) {
-        case 'price-asc':
-            return [...list].sort((a, b) => a.price - b.price);
-        case 'price-desc':
-            return [...list].sort((a, b) => b.price - a.price);
-        case 'rating':
-            return [...list].sort((a, b) => (b.rating ?? 0) - (a.rating ?? 0));
-        case 'newest':
-            return [...list].sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
-        default:
-            return list;
-    }
+ 
+const SORT_PARAM: Record<SortKey, string | undefined> = {
+    featured: undefined,
+    newest: '-createdAt',
+    'price-asc': 'price',
+    'price-desc': '-price',
+    rating: '-rating',
 };
 
+const LIMIT = 12;  
 
+/* ── Loading skeleton ── */
+const ProductSkeleton = () => (
+    <div className="animate-pulse">
+        <div className="aspect-[3/4] bg-zinc-100" />
+        <div className="h-3 bg-zinc-100 mt-3 w-3/4" />
+        <div className="h-3 bg-zinc-100 mt-2 w-1/3" />
+    </div>
+);
 
+/* ── Empty state ── */
 const NoData = ({ category, subCategory }: { category: string | null; subCategory: string | null }) => (
     <motion.div
         className="col-span-2 lg:col-span-3 flex flex-col items-center justify-center py-20 gap-6"
@@ -108,6 +91,53 @@ const NoData = ({ category, subCategory }: { category: string | null; subCategor
     </motion.div>
 );
 
+/* ── Error state ── */
+const ErrorState = ({ onRetry }: { onRetry: () => void }) => (
+    <div className="col-span-2 lg:col-span-3 flex flex-col items-center justify-center py-20 gap-3 text-center">
+        <h3 className="text-base font-light uppercase tracking-[0.2em] text-zinc-700">Something went wrong</h3>
+        <p className="text-xs font-light text-zinc-400 tracking-wide">We couldn&apos;t load the products. Please try again.</p>
+        <button
+            onClick={onRetry}
+            className="mt-2 px-5 py-2 border border-zinc-300 text-[11px] uppercase tracking-widest text-zinc-700 hover:bg-zinc-900 hover:text-white hover:border-zinc-900 transition-colors rounded-sm"
+        >
+            Retry
+        </button>
+    </div>
+);
+
+/* ── Pagination ── */
+const Pagination = ({ page, totalPages, onChange }: { page: number; totalPages: number; onChange: (p: number) => void }) => {
+    if (totalPages <= 1) return null;
+
+    let start = Math.max(1, page - 2);
+    const end = Math.min(totalPages, start + 4);
+    start = Math.max(1, end - 4);
+    const pages = Array.from({ length: end - start + 1 }, (_, i) => start + i);
+
+    const btn =
+        'min-w-9 h-9 px-3 border text-[11px] uppercase tracking-widest rounded-sm transition-colors disabled:opacity-30 disabled:cursor-not-allowed';
+
+    return (
+        <nav className="col-span-2 lg:col-span-3 flex items-center justify-center gap-1.5 mt-4" aria-label="Pagination">
+            <button className={`${btn} border-zinc-200 text-zinc-600 hover:bg-zinc-50`} disabled={page === 1} onClick={() => onChange(page - 1)}>
+                Prev
+            </button>
+            {pages.map((p) => (
+                <button
+                    key={p}
+                    onClick={() => onChange(p)}
+                    aria-current={p === page ? 'page' : undefined}
+                    className={`${btn} ${p === page ? 'bg-zinc-900 text-white border-zinc-900' : 'border-zinc-200 text-zinc-600 hover:bg-zinc-50'}`}
+                >
+                    {p}
+                </button>
+            ))}
+            <button className={`${btn} border-zinc-200 text-zinc-600 hover:bg-zinc-50`} disabled={page === totalPages} onClick={() => onChange(page + 1)}>
+                Next
+            </button>
+        </nav>
+    );
+};
 
 const PageContent = () => {
     const sp = useSearchParams();
@@ -121,12 +151,35 @@ const PageContent = () => {
     const [drawerOpen, setDrawerOpen] = useState(false);
     const [sort, setSort] = useState<SortKey>('featured');
 
-    const products = useMemo(
-        () => queryProducts({ demography, category, subCategory, type, filter }, sort),
-        [demography, category, subCategory, type, filter, sort]
-    );
-   
-   
+    // Page resets to 1 automatically whenever any filter or the sort changes
+    // (page is stored together with the filters it belongs to, so there is no extra wrong request).
+    const filterKey = [demography, category, subCategory, type, filter, sort].join('|');
+    const [pageState, setPageState] = useState({ key: filterKey, page: 1 });
+    const page = pageState.key === filterKey ? pageState.page : 1;
+    const goToPage = (p: number) => {
+        setPageState({ key: filterKey, page: p });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    // Only send the params that actually have a value
+    const params = useMemo(() => {
+        const p: Record<string, string | number> = { page, limit: LIMIT };
+        if (demography) p.demography = demography;
+        if (category) p.category = category;
+        if (subCategory) p.subCategory = subCategory;
+        if (type) p.type = type;
+        if (filter) p.filter = filter;
+        const s = SORT_PARAM[sort];
+        if (s) p.sort = s;
+        return p;
+    }, [page, demography, category, subCategory, type, filter, sort]);
+
+    const { data, isLoading, isFetching, isError, refetch } = useGetAllProductQuery(params);
+
+    const products: Product[] = data?.data ?? [];
+    const total: number = data?.meta?.totalDocument ?? 0;
+    const totalPages = Math.max(1, Math.ceil(total / LIMIT));
+
     const hasSelection = !!(demography || category || subCategory || type || filter);
 
     return (
@@ -136,7 +189,9 @@ const PageContent = () => {
 
             {/* Toolbar */}
             <div className="flex items-center justify-between mb-5 gap-3">
-                <p className="text-[10px] uppercase tracking-[0.2em] text-zinc-400">{products.length} items</p>
+                <p className="text-[10px] uppercase tracking-[0.2em] text-zinc-400">
+                    {isLoading ? '—' : total} items
+                </p>
 
                 <div className="flex items-center gap-2">
                     <label className="sr-only" htmlFor="sort">
@@ -169,36 +224,47 @@ const PageContent = () => {
             </div>
 
             <div className="flex justify-between items-start gap-6 lg:gap-8">
-                {/* LEFT: category tree from categories.ts */}
+                {/* LEFT: category tree */}
                 <aside className="hidden lg:block lg:w-[25%] xl:w-[25%] sticky top-36 p-6 border border-zinc-100">
                     <CategorySidebar />
                 </aside>
 
                 {/* RIGHT: products */}
                 <div
-                    className="w-full lg:w-[72%] xl:w-[75%]
+                    className={`w-full lg:w-[72%] xl:w-[75%]
                                 grid grid-cols-2 lg:grid-cols-3
                                 gap-x-3 gap-y-7
                                 sm:gap-x-4 sm:gap-y-9
                                 md:gap-x-5 md:gap-y-10
-                                lg:gap-8"
+                                lg:gap-8 transition-opacity duration-200
+                                ${isFetching && !isLoading ? 'opacity-50 pointer-events-none' : 'opacity-100'}`}
                 >
-                    <AnimatePresence mode="wait">
-                        {products.length === 0 ? (
-                            <NoData key="nodata" category={category} subCategory={subCategory} />
-                        ) : (
-                            products.map((value, i) => (
-                                <motion.div
-                                    key={value._id}
-                                    initial={{ opacity: 0, y: 20 }}
-                                    animate={{ opacity: 1, y: 0 }}
-                                    transition={{ delay: i * 0.06, duration: 0.4 }}
-                                >
-                                    <ProductCard data={value} compactHeight />
-                                </motion.div>
-                            ))
-                        )}
-                    </AnimatePresence>
+                    {isLoading ? (
+                        Array.from({ length: 6 }).map((_, i) => <ProductSkeleton key={i} />)
+                    ) : isError ? (
+                        <ErrorState onRetry={refetch} />
+                    ) : (
+                        <AnimatePresence mode="wait">
+                            {products.length === 0 ? (
+                                <NoData key="nodata" category={category} subCategory={subCategory} />
+                            ) : (
+                                products.map((value, i) => (
+                                    <motion.div
+                                        key={value._id}
+                                        initial={{ opacity: 0, y: 20 }}
+                                        animate={{ opacity: 1, y: 0 }}
+                                        transition={{ delay: i * 0.06, duration: 0.4 }}
+                                    >
+                                        <ProductCard data={value} compactHeight />
+                                    </motion.div>
+                                ))
+                            )}
+                        </AnimatePresence>
+                    )}
+
+                    {!isLoading && !isError && products.length > 0 && (
+                        <Pagination page={page} totalPages={totalPages} onChange={goToPage} />
+                    )}
                 </div>
             </div>
 

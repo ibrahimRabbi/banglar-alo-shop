@@ -7,33 +7,39 @@ import { motion } from 'motion/react';
 import type { Address } from '@/types';
 import { showToast } from '@/utils/Toast';
 import { clearCart } from '@/utils/Cartservice';
-import { useAuth, useCart } from '@/utils/Useshop';
+import { useCart } from '@/utils/Useshop';
 import EmailCaptureModal from '@/components/EmailCaptureModal';
 import { calcShipping } from '@/components/Chekoutsummery';
+import { useGetMyProfileQuery } from '@/redux/features/auth/authApi';
+import { useCreateOrderMutation } from '@/redux/features/order/orderApi';
 import PaymentMethodSection, {
     INITIAL_PAYMENT,
     buildPaymentPayload,
     validatePayment,
     type PaymentDetails,
     type PaymentErrors,
+    type PaymentMethod,
 } from './_components/Paymentmethodsection';
 import PaymentSummary from './_components/paymentSummery';
 
 const GUEST_ADDRESS_KEY = 'guestAddresses';
 const SELECTED_ADDRESS_KEY = 'checkoutAddressId';
 
-
-const createOrder = async (_orderData: unknown): Promise<{ status: number; data: { _id: string } }> => {
-    await new Promise((r) => setTimeout(r, 900));
-    return { status: 201, data: { _id: `ORD-${Date.now()}` } };
+// frontend method  →  value the Order schema accepts (enum: 'COD' | 'mobail-banking' | 'card')
+const PAYMENT_TYPE: Record<PaymentMethod, 'COD' | 'mobail-banking' | 'card'> = {
+    cod: 'COD',
+    bkash: 'mobail-banking',
+    card: 'card',
 };
 
 const STEPS = ['Delivery', 'Payment', 'Confirmation'];
 
 export default function PaymentPage() {
     const router = useRouter();
-    const isLoggedIn = true; 
     const { items, count, subtotal } = useCart();
+    const { data: user, isLoading: profileLoading, refetch: refetchProfile } = useGetMyProfileQuery({});
+    const isLoggedIn = !!user?.data;
+    const [createOrder] = useCreateOrderMutation();
 
     const [ready, setReady] = useState(false);
     const [address, setAddress] = useState<Address | null>(null);
@@ -71,6 +77,7 @@ export default function PaymentPage() {
     };
 
     const placeOrder = async () => {
+        if (profileLoading) return; // still checking who is signed in
         if (!isLoggedIn) {
             setAuthModalOpen(true);
             return;
@@ -94,29 +101,55 @@ export default function PaymentPage() {
         setIsPlacing(true);
         setErrorMessage(null);
 
+        // Safe payment info only (never raw card number / CVV / expiry)
+        const pay = buildPaymentPayload(details);
+        const paymentInfo =
+            pay.method === 'bkash'
+                ? { bkashNumber: pay.bkashNumber, trxId: pay.trxId }
+                : pay.method === 'card'
+                    ? { brand: pay.brand, last4: pay.last4 }
+                    : undefined;
+
+        // ── Payload shaped exactly like the Order schema ──
+        // (userId, orderId, paymentStatus, orderStatus are set by the backend)
         const orderData = {
-            items,
-            totalItems: count,
+            items: items.map((i) => ({
+                productId: i.productId,
+                quantity: i.quantity,
+                size: i.size,
+                color: i.color,
+            })),
+            totalItems: count, // backend recalculates this too
             subtotal,
             shippingCharge: shipping,
-            totalAmount: total,
-            deliverDetails: address._id,
-            address,
-            payment: buildPaymentPayload(details), // never contains raw card data
+            discount: 0,
+            grossTotal: total, // schema field name is grossTotal
+            deliverDetails: {
+                fullName: address.fullName,
+                phoneNumber: address.phoneNumber,
+                district: address.district,
+                address: address.address,
+                additionalInstruction: address.additionalInstruction ?? '',
+            },
+            paymentType: PAYMENT_TYPE[details.method],
+            paymentInfo,
         };
 
         try {
-            const res = await createOrder(orderData);
-            if (res.status === 201) {
+            const res = await createOrder(orderData).unwrap();
+            if (res?.status === 201 || res?.success) {
                 showToast(details.method === 'cod' ? 'Order placed successfully' : 'Payment received. Order placed!', 'success');
                 setPlaced(true);
                 setDetails(INITIAL_PAYMENT);
                 clearCart();
-                setTimeout(() => router.replace('/success'), 1000);
+                const orderId = res?.data?.orderId;
+                setTimeout(() => router.replace(orderId ? `/success?orderId=${orderId}` : '/success'), 1000);
                 return;
             }
-        } catch (err) {
-            setErrorMessage((err as Error)?.message || 'Something went wrong while placing your order. Please try again.');
+            setErrorMessage(res?.message || 'Order could not be placed. Please try again.');
+        } catch (err: any) {
+            // RTK Query errors look like { status, data: { message } }
+            setErrorMessage(err?.data?.message || err?.message || 'Something went wrong while placing your order. Please try again.');
         }
         setIsPlacing(false);
     };
@@ -227,7 +260,7 @@ export default function PaymentPage() {
                                 total={total}
                                 method={details.method}
                                 isPlacing={isPlacing}
-                                disabled={!address}
+                                disabled={!address || profileLoading}
                                 errorMessage={errorMessage}
                                 onDismissError={() => setErrorMessage(null)}
                                 onPlaceOrder={placeOrder}
@@ -237,7 +270,13 @@ export default function PaymentPage() {
                 )}
             </div>
 
-            <EmailCaptureModal isOpen={authModalOpen} onClose={() => setAuthModalOpen(false)} />
+            <EmailCaptureModal
+                isOpen={authModalOpen}
+                onClose={() => {
+                    setAuthModalOpen(false);
+                    refetchProfile(); // the token cookie was just set, so reload the profile
+                }}
+            />
         </motion.section>
     );
 }

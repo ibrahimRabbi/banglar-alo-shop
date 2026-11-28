@@ -1,34 +1,122 @@
 'use client';
 import React, { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
-import { ChevronLeft, Heart, Trash2 } from 'lucide-react';
+import { ChevronLeft, Heart, RotateCw, Trash2 } from 'lucide-react';
 import ProductCard from '@/components/ProductCard';
 import AlsoLikeProducts from '@/components/AlsoLikeProducts';
-import { PRODUCTS } from '@/data/products';
 import type { Product, WishlistItem } from '@/types';
 import { showToast } from '@/utils/Toast';
 import { toggleWishlist, wishlistStore } from '@/utils/WishList';
 import { useWishlist } from '@/utils/Useshop';
+import { useGetSingleProductQuery } from '@/redux/features/products/productApi';
 
-interface SavedEntry {
+// Product details page: /product/<_id>   👈 change this if your details route is different
+const PRODUCT_DETAILS_ROUTE = '/product';
+
+const CARD_HEIGHT = 'h-[260px] sm:h-[340px] md:h-[420px] lg:h-[500px]';
+
+/* ── Loading placeholder (only while that product is being fetched) ── */
+const CardSkeleton = () => (
+    <div className="animate-pulse">
+        <div className={`${CARD_HEIGHT} bg-zinc-100`} />
+        <div className="h-3 w-3/4 bg-zinc-100 mt-3" />
+        <div className="h-3 w-1/3 bg-zinc-100 mt-2" />
+    </div>
+);
+
+/* ── Fallback card made from the saved snapshot (product deleted / failed to load) ── */
+const SnapshotCard = ({
+    saved,
+    label,
+    dimmed,
+    href,
+    onRetry,
+}: {
     saved: WishlistItem;
-    product?: Product;  
-}
+    label: string;
+    dimmed?: boolean;
+    href?: string;
+    onRetry?: () => void;
+}) => {
+    const image = (
+        <div className={`${CARD_HEIGHT} bg-zinc-100 relative overflow-hidden`}>
+            <img
+                src={saved.coverImage}
+                alt={saved.title}
+                className={`w-full h-full object-cover ${dimmed ? 'opacity-40 grayscale' : 'opacity-80'}`}
+                referrerPolicy="no-referrer"
+            />
+            <div className="absolute top-2.5 left-2.5 bg-white/95 px-2 py-0.5 text-[9px] uppercase tracking-[0.2em] font-light text-zinc-900 border border-zinc-200/50">
+                {label}
+            </div>
+        </div>
+    );
+
+    return (
+        <div className="w-full text-left">
+            {href ? <Link href={href}>{image}</Link> : image}
+
+            <div className="mt-2 sm:mt-3 flex items-start justify-between gap-2">
+                <div className="min-w-0">
+                    <h3 className="uppercase tracking-[0.12em] font-light text-zinc-500 truncate text-[10px] sm:text-xs">{saved.title}</h3>
+                    <p className="text-[10px] sm:text-xs font-light text-zinc-400 mt-1">৳ {saved.price.toLocaleString()}</p>
+                    {onRetry && (
+                        <button
+                            onClick={onRetry}
+                            className="mt-2 inline-flex items-center gap-1.5 text-[10px] uppercase tracking-[0.18em] text-zinc-600 underline hover:text-zinc-900 cursor-pointer"
+                        >
+                            <RotateCw className="w-3 h-3" /> Retry
+                        </button>
+                    )}
+                </div>
+                <button
+                    onClick={() => toggleWishlist(saved)}
+                    className="flex-shrink-0 w-7 h-7 sm:w-8 sm:h-8 flex items-center justify-center hover:bg-zinc-100 rounded-sm transition-all active:scale-90"
+                    aria-label="Remove from saved"
+                >
+                    <Heart className="w-4 h-4 fill-zinc-800 text-zinc-800" />
+                </button>
+            </div>
+        </div>
+    );
+};
+
+/* ── One saved item: loads the real product from the API by its id ── */
+const SavedItem = ({ saved }: { saved: WishlistItem }) => {
+    const { data, isLoading, isError, error, refetch } = useGetSingleProductQuery(saved._id);
+    const product: Product | undefined = data?.data;
+
+    if (isLoading) return <CardSkeleton />;
+
+    // Network / server problem (not "product is gone"): let the user retry, card still opens the details page
+    if (isError && (error as any)?.status !== 404) {
+        return (
+            <SnapshotCard
+                saved={saved}
+                label="Couldn't load"
+                href={`${PRODUCT_DETAILS_ROUTE}/${saved._id}`}
+                onRetry={refetch}
+            />
+        );
+    }
+
+    // Product really does not exist anymore (404), was deleted, or is inactive
+    const gone = isError || !product || (product as any).isDeleted === true || product.isActive === false;
+    if (gone) {
+        return <SnapshotCard saved={saved} label="Unavailable" dimmed />;
+    }
+
+    return <ProductCard data={product} />;
+};
 
 export const SavedProducts: React.FC = () => {
     const wishlist = useWishlist();
-    
+
     const [ready, setReady] = useState(false);
     useEffect(() => setReady(true), []);
 
-    const entries: SavedEntry[] = useMemo(
-        () =>
-            [...wishlist].reverse().map((saved) => ({
-                saved,
-                product: PRODUCTS.find((p) => p._id === saved._id && p.isActive !== false),
-            })),
-        [wishlist]
-    );
+    // newest saved first
+    const entries: WishlistItem[] = useMemo(() => [...wishlist].reverse(), [wishlist]);
 
     const handleClearAll = () => {
         wishlistStore.set([]);
@@ -63,15 +151,11 @@ export const SavedProducts: React.FC = () => {
                     <p className="text-xs font-light text-zinc-500 tracking-wide mt-4">Pieces you&apos;ve saved on this device. Tap a card to view details.</p>
                 </div>
 
-                {/* Loading skeleton */}
+                {/* Loading skeleton (waiting for the saved list to be read on the client) */}
                 {!ready && (
-                    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6 lg:gap-8 animate-pulse">
+                    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6 lg:gap-8">
                         {[0, 1, 2, 3].map((i) => (
-                            <div key={i}>
-                                <div className="h-[260px] sm:h-[340px] lg:h-[420px] bg-zinc-100" />
-                                <div className="h-3 w-3/4 bg-zinc-100 mt-3" />
-                                <div className="h-3 w-1/3 bg-zinc-100 mt-2" />
-                            </div>
+                            <CardSkeleton key={i} />
                         ))}
                     </div>
                 )}
@@ -108,34 +192,9 @@ export const SavedProducts: React.FC = () => {
                         </div>
 
                         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6 lg:gap-8">
-                            {entries.map(({ saved, product }) =>
-                                product ? (
-                                    <ProductCard key={saved._id} data={product} />
-                                ) : (
-                                    // product products.ts theke soriye gele: saved snapshot dekhai
-                                    <div key={saved._id} className="w-full text-left">
-                                        <div className="h-[260px] sm:h-[340px] md:h-[420px] lg:h-[500px] bg-zinc-100 relative overflow-hidden">
-                                            <img src={saved.coverImage} alt={saved.title} className="w-full h-full object-cover opacity-40 grayscale" referrerPolicy="no-referrer" />
-                                            <div className="absolute top-2.5 left-2.5 bg-white/95 px-2 py-0.5 text-[9px] uppercase tracking-[0.2em] font-light text-zinc-900 border border-zinc-200/50">
-                                                Unavailable
-                                            </div>
-                                        </div>
-                                        <div className="mt-2 sm:mt-3 flex items-start justify-between gap-2">
-                                            <div className="min-w-0">
-                                                <h3 className="uppercase tracking-[0.12em] font-light text-zinc-500 truncate text-[10px] sm:text-xs">{saved.title}</h3>
-                                                <p className="text-[10px] sm:text-xs font-light text-zinc-400 mt-1">৳ {saved.price.toLocaleString()}</p>
-                                            </div>
-                                            <button
-                                                onClick={() => toggleWishlist(saved)}
-                                                className="flex-shrink-0 w-7 h-7 sm:w-8 sm:h-8 flex items-center justify-center hover:bg-zinc-100 rounded-sm transition-all active:scale-90"
-                                                aria-label="Remove from saved"
-                                            >
-                                                <Heart className="w-4 h-4 fill-zinc-800 text-zinc-800" />
-                                            </button>
-                                        </div>
-                                    </div>
-                                )
-                            )}
+                            {entries.map((saved) => (
+                                <SavedItem key={saved._id} saved={saved} />
+                            ))}
                         </div>
                     </>
                 )}

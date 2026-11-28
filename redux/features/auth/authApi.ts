@@ -43,14 +43,12 @@ export const authApi = baseApi.injectEndpoints({
                 }
             }
         }),
-       signIn: builder.mutation({
-            query: (data) => {
-                return {
-                    url: `/auth/sign-in`,
-                    method: 'POST',
-                    body: data
-                }
-            }
+        checkEmail: builder.mutation({
+            query: (data) => ({
+                url: '/auth/check-email',
+                method: 'POST',
+                body: data,
+            }),
         }),
        signUp: builder.mutation({
             query: (data) => {
@@ -103,4 +101,4 @@ export const authApi = baseApi.injectEndpoints({
     overrideExisting: true,
 })
 
-export const { useSavedProductsMutation, useRemoveSavedProductsMutation, useGetMyProfileQuery, useGetSavedProductsQuery,useSignInMutation, useSignUpMutation, useVerifyEmailMutation, useForgetPasswordMutation, useVerifyForgetPasswordOtpMutation, useResetPasswordMutation } = authApi
+export const { useSavedProductsMutation, useRemoveSavedProductsMutation, useGetMyProfileQuery, useGetSavedProductsQuery,useCheckEmailMutation, useSignUpMutation, useVerifyEmailMutation, useForgetPasswordMutation, useVerifyForgetPasswordOtpMutation, useResetPasswordMutation } = authApi

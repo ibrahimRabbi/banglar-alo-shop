@@ -1,19 +1,7 @@
 import { DepartmentType, Product } from '@/types';
-import { PRODUCTS } from '@/data/products';
+ 
 
-// ── Async "API" layer ─────────────────────────────────────────────
-// Swap the bodies for fetch()/HttpClient later. Callers never change.
-export const productApi = {
-    async list(): Promise<Product[]> {
-        return PRODUCTS;
-    },
-    async getBySlug(slug: string): Promise<Product | undefined> {
-        return PRODUCTS.find((p) => p.slug === slug);
-    },
-    async getById(id: string): Promise<Product | undefined> {
-        return PRODUCTS.find((p) => p._id === id);
-    },
-};
+ 
 
 // ── Pure helpers (no framework imports) ───────────────────────────
 export const filterByDepartment = (products: Product[], dept: DepartmentType) =>
