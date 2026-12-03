@@ -9,7 +9,8 @@ import {
     Truck,
     RefreshCw,
 } from 'lucide-react';
-import { motion, Variants } from 'motion/react';
+import { motion } from 'motion/react';
+import type { Variants } from 'motion/react';
 import { useRouter, useSearchParams } from 'next/navigation';
 
 import ProductImageSlider from '@/components/Productimageslider';
@@ -37,16 +38,7 @@ import { useGetSingleProductQuery } from '@/redux/features/products/productApi';
 /* Types                                                                      */
 /* -------------------------------------------------------------------------- */
 
-type ProductDetailData = Pick<
-    Product,
-    '_id' | 'title' | 'price' | 'coverImage' | 'category'
-> &
-    Partial<
-        Omit<
-            Product,
-            '_id' | 'title' | 'price' | 'coverImage' | 'category'
-        >
-    >;
+type ProductDetailData = Product;
 
 interface SingleProductResponse {
     success: boolean;
@@ -176,7 +168,7 @@ const ProductDetailContent: React.FC = () => {
 
         window.scrollTo({
             top: 0,
-            behavior: 'instant',
+            behavior: 'auto',
         });
     }, [product]);
 
@@ -199,7 +191,9 @@ const ProductDetailContent: React.FC = () => {
     const sliderImages = useMemo(() => {
         if (!product) return [];
 
-        const images = (selectedColor?.images ?? []).filter(Boolean);
+        const images = (selectedColor?.images ?? []).filter(
+            (image): image is string => Boolean(image)
+        );
 
         return images.length > 0
             ? images
@@ -286,6 +280,7 @@ const ProductDetailContent: React.FC = () => {
 
     const cartItem = () => ({
         productId: product._id,
+        seller_id: product.seller_id,  
         title: product.title,
         price: product.price,
         color: selectedColor?.color ?? '',
@@ -463,9 +458,7 @@ const ProductDetailContent: React.FC = () => {
                         >
                             <div>
                                 <p className="text-[10px] uppercase tracking-[0.25em] text-zinc-400 font-light mb-1">
-                                    {product.brand
-                                        ? `${product.brand} · `
-                                        : ''}
+                                     
                                     {categoryLabel}
                                 </p>
 
@@ -632,7 +625,7 @@ const ProductDetailContent: React.FC = () => {
                                 </div>
 
                                 <div className="flex flex-col gap-1.5">
-                                    {selectedColor.sizes.map((option) => (
+                                    {(selectedColor.sizes ?? []).map((option) => (
                                         <button
                                             type="button"
                                             key={option.size}

@@ -26,9 +26,7 @@ export interface Variant {
 
 export interface Product {
     _id: string;
-    slug: string;
-    sku?: string;
-    brand?: string;
+   seller_id: string;
     title: string;
     description: string;
     price: number;
@@ -77,7 +75,7 @@ export interface ProductCardData {
 
 export interface CartItem {
     productId: string;
-    slug?: string; // cart theke product page-e jawar jonno
+    seller_id: string;
     title: string;
     image: string;
     price: number;
