@@ -1,15 +1,13 @@
-
 'use client';
 
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Autoplay } from 'swiper/modules';
-
 import 'swiper/css';
 import 'swiper/css/pagination';
-
 import ProductCard from '@/components/ProductCard';
 import { useGetAllProductQuery } from '@/redux/features/products/productApi';
 import type { Category } from '@/types';
+
 
 interface AlsoLikeProductsProps {
   currentProductId?: string;

@@ -9,13 +9,8 @@ import { DEPARTMENTS, PRODUCTS_ROUTE } from '@/data/storeContent';
 import { useAuth, useCart, useGoHome, useWishlist } from '@/utils/Useshop';
 import { logoutUser } from '@/utils/auth';
 import { openPanel } from '@/utils/Uipanal';
-
-/* ═════════════ MENU DATA (from DEPARTMENTS) ═════════════
-   DEPARTMENTS is built from CATEGORY_SECTIONS (+ meta), so every section is a menu item:
-     Women's      → /products?demography=womens
-     Grocery      → /products?demography=general&category=grocery
-     Sports       → /products?demography=mens&category=sports-fitness
-*/
+import logo from '@/public/logo.png'
+import Image from 'next/image';
 
 interface NavItem {
   key: string;
@@ -70,9 +65,7 @@ const NavbarInner: React.FC = () => {
   const [userDropdownOpen, setUserDropdownOpen] = useState(false);
   const [allDeptsOpen, setAllDeptsOpen] = useState(false);
 
-  // An item is active when the URL matches its demography (and its category, if it has one).
-  // A plain "Men's" item is NOT active while a more specific section of the same demography
-  // (e.g. Sports → mens + sports-fitness) owns the current category.
+ 
   const categoryClaimed = DEPARTMENTS.some(
     (sec) => sec.demography === activeDemography && !!activeCategory && !!sec.categories?.includes(activeCategory)
   );
@@ -112,9 +105,7 @@ const NavbarInner: React.FC = () => {
             </button>
 
             <button onClick={onGoHome} className="group text-left focus:outline-none cursor-pointer" aria-label="BAIT Home">
-              <h1 className="text-lg sm:text-2xl font-medium tracking-[0.28em] uppercase select-none whitespace-nowrap text-green-700">
-                BANGLAR ALO <span className="text-red-600">SHOP</span>
-              </h1>
+              <Image src={logo} alt="BAIT Logo" width={170} height={170} className="" />
             </button>
           </div>
 
@@ -153,6 +144,11 @@ const NavbarInner: React.FC = () => {
                   <div className="px-4 py-2 border-b border-zinc-100">
                     <p className="text-[10px] text-zinc-400 uppercase tracking-widest">Signed in as</p>
                     <p className="text-xs font-light text-zinc-800 truncate">{userEmail}</p>
+                  </div>
+                  <div className="px-4 py-2 border-b border-zinc-100">
+                    <Link href="/dashboard/profile" className="text-xs font-light text-zinc-800 truncate">
+                      Dashboard
+                    </Link>
                   </div>
                   <button
                     onClick={() => {

@@ -19,6 +19,8 @@ import { useGoHome, useSetDepartment } from '@/utils/Useshop';
 import { openPanel } from '@/utils/Uipanal';
 import { showToast } from '@/utils/Toast';
 import Link from 'next/link';
+import Image from 'next/image';
+import logo from '@/public/footer_logo.png'
 
 const scrollToDeals = () =>
   document.getElementById('mega-offers-section')?.scrollIntoView({
@@ -118,9 +120,7 @@ export const Footer: React.FC = () => {
               onClick={onGoHome}
               className="text-left cursor-pointer"
             >
-              <h2 className="text-lg sm:text-2xl font-medium tracking-[0.28em] uppercase select-none whitespace-nowrap text-green-700">
-                BANGLAR ALO <span className='text-red-600'>SHOP</span>
-              </h2>
+              <Image src={logo} alt="BAIT Logo" width={170} height={170} className="" />
             </button>
 
             <p className="text-xs font-light text-zinc-400 leading-relaxed max-w-sm">
