@@ -117,7 +117,9 @@ const NavbarInner: React.FC = () => {
 
             {/* Become a Seller */}
             <Link
-              href="/create-seller"
+              href="https://seller.banglaralo.shop/auth/create-seller"
+              target="_blank"
+              rel="noopener noreferrer"
               className="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 bg-zinc-900 text-white text-[10px] uppercase tracking-[0.16em] font-light hover:bg-zinc-700 transition-colors"
             >
               <Store className="w-3.5 h-3.5" />
