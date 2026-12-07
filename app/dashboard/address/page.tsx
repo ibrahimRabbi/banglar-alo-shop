@@ -5,8 +5,8 @@ import { motion, AnimatePresence } from "motion/react";
 import toast from "react-hot-toast";
 import { IoMdAdd } from "react-icons/io";
 import { MdLocationOn } from "react-icons/md";
-import { AddAddressModal } from "@/src/components/ui/addAddressModal";
-import { useDeleteAddressMutation, useGetAddressQuery } from "@/src/redux/features/shipping-details/shippingApi";
+ import { useDeleteAddressMutation, useGetAddressQuery  } from "@/redux/features/shipping-details/shippingApi";
+ 
 import { Trash2 } from "lucide-react";
 
 export type DeliverAddress = {
@@ -181,7 +181,7 @@ const Page = () => {
                     </>
                 )}
 
-                <AddAddressModal isLoggedIn={true} isOpen={isOpen} setIsOpen={setIsOpen} />
+                {/* <AddAddressModal isLoggedIn={true} isOpen={isOpen} setIsOpen={setIsOpen} /> */}
             </div>
         </motion.div>
     )

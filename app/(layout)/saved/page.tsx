@@ -201,7 +201,7 @@ export const SavedProducts: React.FC = () => {
             </div>
 
             <div className="mt-16 sm:mt-24 border-t border-zinc-100">
-                <AlsoLikeProducts />
+                <AlsoLikeProducts demography='mens' />
             </div>
         </section>
     );

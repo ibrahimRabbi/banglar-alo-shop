@@ -1,9 +1,9 @@
 import type { Department, HeroSlide, Product, SectionKey, DepartmentType } from '@/types';
 import { CATEGORY_SECTIONS, getSectionTree } from '@/data/categories';
 
- 
+type MetaKey = Exclude<SectionKey, 'general'>;
 
-const DEPARTMENT_META: Record<SectionKey, Pick<Department, 'iconName' | 'count' | 'image' | 'tagline'>> = {
+const DEPARTMENT_META: Record<MetaKey, Pick<Department, 'iconName' | 'count' | 'image' | 'tagline'>> = {
     womens: {
         iconName: 'HeartHandshake',
         count: 64,
@@ -72,7 +72,7 @@ export const DEPARTMENTS: Department[] = CATEGORY_SECTIONS.map((s) => ({
     label: s.label,
     demography: s.demography,
     categories: s.categories,
-    ...DEPARTMENT_META[s.key as SectionKey],
+    ...DEPARTMENT_META[s.key as MetaKey],
 }));
 
 const inDepartment = (p: Pick<Product, 'demography' | 'category'>, d: Department) =>

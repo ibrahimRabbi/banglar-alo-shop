@@ -314,10 +314,8 @@ export const useViewProduct = () => {
     const router = useRouter();
 
     return useCallback(
-        (product: Pick<Product, 'slug'>) =>
-            router.push(
-                `/details?slug=${encodeURIComponent(product.slug)}`
-            ),
+        (product: Pick<Product, '_id'>) =>
+            router.push(`/details?id=${encodeURIComponent(product._id)}`),
         [router]
     );
 };

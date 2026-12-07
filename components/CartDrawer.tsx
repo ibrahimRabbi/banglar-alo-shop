@@ -23,7 +23,7 @@ export const CartDrawer: React.FC = () => {
 
   // The cart item carries its own slug (saved when it was added from the product page)
   const goToItem = (item: CartItem) => {
-    if (item.slug) viewProduct({ slug: item.slug });
+    viewProduct({ _id: item.productId });
     setIsCartOpen(false);
   };
 

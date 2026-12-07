@@ -6,7 +6,7 @@ import { deleteCookie } from 'cookies-next/client';
 import { useRouter, usePathname } from 'next/navigation';
  
 import { motion, AnimatePresence } from 'motion/react';
-import { useGetMyProfileQuery } from '@/src/redux/features/auth/authApi';
+import { useGetMyProfileQuery } from '@/redux/features/auth/authApi';
 
 const NAV_ITEMS = [
     { label: 'Home',             href: '/',                          icon: Home },

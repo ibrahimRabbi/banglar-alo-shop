@@ -24,7 +24,7 @@ export const searchProducts = (products: Product[], q: string) => {
     const s = q.trim().toLowerCase();
     if (!s) return products;
     return products.filter((p) =>
-        [p.title, p.brand, p.category, p.catalogCategory, p.subCategory, p.catalogType, p.type, p.description]
+        [p.title, p.seller_id, p.category, p.catalogCategory, p.subCategory, p.catalogType, p.type, p.description]
             .filter(Boolean)
             .some((f) => f!.toLowerCase().includes(s))
     );
