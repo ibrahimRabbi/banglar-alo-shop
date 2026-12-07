@@ -17,7 +17,7 @@ export const HeroCarousel: React.FC = () => {
 
     const { data, isLoading, isError } = useGetAllBannersQuery({})  
     const banners = data?.data ?? [];
-     
+     console.log('Banners:', banners); // Debugging line to check the banners data
 
     const [current, setCurrent] = useState(0);
 
